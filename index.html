@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BME Final Exam — Financial Management & Management</title>
+<style>
+/* ── reset & base ────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#222;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* ── header ─────────────────────────────────────────────── */
+#site-header{
+  background:linear-gradient(135deg,#1F4E79 0%,#2E75B6 100%);
+  color:#fff;padding:18px 28px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+#site-header h1{font-size:1.15rem;font-weight:700;letter-spacing:.3px}
+#site-header p{font-size:.8rem;opacity:.75;margin-top:2px}
+
+/* ── main tab bar ────────────────────────────────────────── */
+#main-tabs{
+  display:flex;background:#fff;border-bottom:2px solid #dde3ea;
+  position:sticky;top:64px;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.main-tab{
+  padding:14px 32px;font-size:.95rem;font-weight:600;cursor:pointer;
+  border-bottom:3px solid transparent;color:#555;transition:all .2s;user-select:none;
+}
+.main-tab:hover{color:#2E75B6;background:#f6f9ff}
+.main-tab.active{color:#1F4E79;border-bottom-color:#2E75B6;background:#f0f6ff}
+
+/* ── tab panels ──────────────────────────────────────────── */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ══════════════════════════════════════════════════════════
+   STUDY GUIDE
+══════════════════════════════════════════════════════════ */
+#sg-layout{display:flex;height:calc(100vh - 112px)}
+
+/* sidebar */
+#sg-sidebar{
+  width:270px;min-width:220px;background:#1a2f4a;color:#cde;
+  overflow-y:auto;flex-shrink:0;
+}
+#sg-sidebar h2{
+  font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;
+  color:#7fafd4;padding:18px 18px 8px;
+}
+.sg-nav-part{
+  font-size:.68rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:1.2px;color:#5599cc;padding:14px 18px 4px;
+}
+.sg-nav-item{
+  display:block;padding:9px 18px 9px 24px;font-size:.82rem;
+  cursor:pointer;transition:background .15s;border-left:3px solid transparent;
+  line-height:1.4;color:#b8d4ec;
+}
+.sg-nav-item:hover{background:#243a56;color:#fff}
+.sg-nav-item.active{background:#2E75B6;color:#fff;border-left-color:#7ec8f0}
+
+/* content */
+#sg-content{flex:1;overflow-y:auto;padding:32px 40px;background:#f0f4f8}
+#sg-content h1{
+  font-size:1.6rem;color:#1F4E79;margin-bottom:6px;
+  padding-bottom:10px;border-bottom:2px solid #2E75B6;
+}
+#sg-content h2{font-size:1.15rem;color:#2E75B6;margin:22px 0 8px;font-weight:700}
+#sg-content h3{font-size:1rem;color:#1F4E79;margin:16px 0 6px;font-weight:700}
+#sg-content p{line-height:1.72;margin-bottom:10px;font-size:.93rem}
+#sg-content ul,#sg-content ol{padding-left:22px;margin-bottom:10px}
+#sg-content li{margin-bottom:5px;line-height:1.65;font-size:.93rem}
+#sg-content strong{color:#1a3a58}
+#sg-content .formula{
+  text-align:center;background:#e8f0fb;border:1px solid #b3ccee;
+  border-radius:8px;padding:12px;margin:12px 0;font-weight:700;font-size:1.05rem;color:#1F4E79;
+}
+#sg-content .callout{
+  background:#fff8e1;border-left:4px solid #f0a500;
+  padding:10px 16px;border-radius:4px;margin:10px 0;font-size:.88rem;
+}
+#sg-content section{background:#fff;border-radius:12px;padding:28px 32px;margin-bottom:28px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+
+.part-banner{
+  text-align:center;padding:18px;margin-bottom:24px;border-radius:12px;
+  font-size:1.1rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:#fff;background:linear-gradient(135deg,#1F4E79,#2E75B6);
+}
+
+/* ══════════════════════════════════════════════════════════
+   FLASHCARDS
+══════════════════════════════════════════════════════════ */
+#fc-wrap{background:#f0f4f8;min-height:calc(100vh - 112px)}
+#fc-controls{
+  background:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;
+  gap:10px;align-items:center;border-bottom:1px solid #dde;
+  position:sticky;top:112px;z-index:90;
+}
+#fc-controls select{
+  padding:8px 12px;border:1px solid #ccc;border-radius:6px;
+  font-size:.88rem;background:#fff;flex:1;min-width:200px;
+}
+.btn{
+  padding:8px 18px;border:none;border-radius:6px;cursor:pointer;
+  font-size:.88rem;font-weight:600;transition:all .2s;
+}
+.btn-primary{background:#2E75B6;color:#fff}.btn-primary:hover{background:#1F4E79}
+.btn-secondary{background:#eef;color:#333}.btn-secondary:hover{background:#dde}
+.btn-green{background:#27ae60;color:#fff}.btn-green:hover{background:#1e8449}
+.btn-red{background:#e74c3c;color:#fff}.btn-red:hover{background:#c0392b}
+
+.fc-progress{
+  display:flex;flex-wrap:wrap;gap:16px;justify-content:center;
+  padding:8px 24px;font-size:.82rem;color:#555;background:#f8f9fa;
+  border-bottom:1px solid #dde;
+}
+.fc-stat{display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot-g{background:#27ae60}.dot-r{background:#e74c3c}.dot-gray{background:#bbb}
+.pb-wrap{width:100%;background:#e0e0e0;border-radius:4px;height:5px}
+.pb{height:5px;background:#2E75B6;border-radius:4px;transition:width .4s}
+
+.fc-stage{
+  display:flex;justify-content:center;align-items:center;
+  padding:36px 20px 20px;
+}
+.card-scene{
+  width:100%;max-width:720px;height:370px;perspective:1200px;cursor:pointer;
+}
+.card{
+  width:100%;height:100%;position:relative;transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.4,0,.2,1);border-radius:16px;
+}
+.card.flipped{transform:rotateY(180deg)}
+.card-face{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:16px;display:flex;flex-direction:column;
+  padding:30px 34px;box-shadow:0 8px 32px rgba(0,0,0,.12);
+}
+.card-front{background:#fff;border-top:6px solid #2E75B6}
+.card-back{background:#f8faff;border-top:6px solid #27ae60;transform:rotateY(180deg)}
+.card-topic-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#2E75B6;margin-bottom:10px}
+.card-back .card-topic-label{color:#27ae60}
+.card-type-label{font-size:.65rem;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.card-q{font-size:1.2rem;font-weight:700;color:#1a1a2e;flex:1;display:flex;align-items:center;line-height:1.5}
+.card-a{font-size:.92rem;color:#2c3e50;line-height:1.65;flex:1;overflow-y:auto}
+.card-a ul{padding-left:16px;margin-top:5px}.card-a li{margin-bottom:4px}
+.card-a strong{color:#1F4E79}
+.card-hint{font-size:.75rem;color:#bbb;text-align:center;margin-top:10px}
+.fc-feedback{display:flex;gap:12px;justify-content:center;padding:4px 24px 14px;flex-wrap:wrap}
+.fc-nav{display:flex;gap:12px;justify-content:center;padding:0 24px 28px;flex-wrap:wrap}
+.fc-finished{
+  display:none;text-align:center;padding:60px 24px;max-width:580px;margin:0 auto;
+}
+.fc-finished h2{font-size:1.8rem;color:#1F4E79;margin-bottom:10px}
+.fc-finished p{color:#555;margin-bottom:22px}
+.big-score{font-size:3.5rem;font-weight:900;color:#2E75B6;display:block;margin-bottom:6px}
+.kbd{
+  display:inline-block;background:#eee;border:1px solid #ccc;border-radius:4px;
+  padding:1px 7px;font-size:.75rem;color:#555;margin:0 2px;
+}
+.fc-keys{text-align:center;font-size:.78rem;color:#aaa;padding:4px 0 16px}
+
+/* ── responsive ──────────────────────────────────────────── */
+@media(max-width:768px){
+  #sg-sidebar{display:none}
+  #sg-content{padding:18px 16px}
+  .card-scene{height:420px}
+  .main-tab{padding:12px 18px;font-size:.85rem}
+}
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div>
+    <h1>📚 BME Final Exam — Engineering Management</h1>
+    <p>Financial Management &amp; Management · Study Guide + Flashcards</p>
+  </div>
+</header>
+
+<!-- MAIN TABS -->
+<div id="main-tabs">
+  <div class="main-tab active" onclick="switchTab('guide')">📖 Study Guide</div>
+  <div class="main-tab" onclick="switchTab('flashcards')">🃏 Flashcards (50)</div>
+</div>
+
+<!-- ══ STUDY GUIDE PANEL ══ -->
+<div class="tab-panel active" id="panel-guide">
+  <div id="sg-layout">
+
+    <!-- Sidebar -->
+    <nav id="sg-sidebar">
+      <h2>Contents</h2>
+      <div class="sg-nav-part">💰 Financial Management</div>
+      <a class="sg-nav-item active" onclick="showSection('fm1')">1. Money</a>
+      <a class="sg-nav-item" onclick="showSection('fm2')">2. Monetary Policy</a>
+      <a class="sg-nav-item" onclick="showSection('fm3')">3. Public Finances</a>
+      <a class="sg-nav-item" onclick="showSection('fm4')">4. Bretton Woods &amp; Crises</a>
+      <a class="sg-nav-item" onclick="showSection('fm5')">5. Financial Markets</a>
+      <a class="sg-nav-item" onclick="showSection('fm6')">6. CAPM &amp; Factor Models</a>
+      <a class="sg-nav-item" onclick="showSection('fm7')">7. Fundamental Analysis</a>
+      <a class="sg-nav-item" onclick="showSection('fm8')">8. Portfolio Management</a>
+      <div class="sg-nav-part">🏢 Management</div>
+      <a class="sg-nav-item" onclick="showSection('mgt1')">1. Mathematical Statistics</a>
+      <a class="sg-nav-item" onclick="showSection('mgt2')">2. Management Theories</a>
+      <a class="sg-nav-item" onclick="showSection('mgt3')">3. STP Strategy</a>
+      <a class="sg-nav-item" onclick="showSection('mgt4')">4. Quality Management</a>
+      <a class="sg-nav-item" onclick="showSection('mgt5')">5. Process Management</a>
+      <a class="sg-nav-item" onclick="showSection('mgt6')">6. Demand Management</a>
+      <a class="sg-nav-item" onclick="showSection('mgt7')">7. Inventory Management</a>
+    </nav>
+
+    <!-- Content -->
+    <main id="sg-content">
+
+<!-- FM1 -->
+<section id="fm1">
+<div class="part-banner">Part A — Financial Management</div>
+<h1>Topic FM1: Money</h1>
+
+<h2>1.1 Functions of Money</h2>
+<p>Money serves three core functions in any economy:</p>
+<ul>
+  <li><strong>Medium of Exchange:</strong> Accepted as payment for goods and services. Without it, we'd need barter — which requires a "double coincidence of wants" (both parties must want what the other has). Money eliminates this.</li>
+  <li><strong>Unit of Account:</strong> Provides a standard unit to price goods, compare values, and keep accounts ("this laptop costs €1,000").</li>
+  <li><strong>Store of Value:</strong> Holds purchasing power over time, allowing people to save for the future.</li>
+  <li><strong>(4th) Standard of Deferred Payment:</strong> Used to settle debts in the future (e.g., loan repayments).</li>
+</ul>
+
+<h2>1.2 Quantity Theory of Money</h2>
+<p>The classic form is the <strong>Fisher Equation of Exchange</strong>:</p>
+<div class="formula">M × V = P × Q</div>
+<ul>
+  <li><strong>M</strong> = Money supply · <strong>V</strong> = Velocity of money · <strong>P</strong> = Price level · <strong>Q</strong> = Real output</li>
+  <li><strong>Key insight:</strong> If V and Q are stable, then ↑M → ↑P (inflation). More money chasing same goods causes prices to rise.</li>
+  <li><strong>Critique:</strong> V is not actually stable; Q can change in the short run.</li>
+</ul>
+
+<h2>1.3 Factors Affecting Demand for Money</h2>
+<p>Keynes identified three motives (Liquidity Preference Theory):</p>
+<ul>
+  <li><strong>Transaction motive:</strong> Pay for everyday transactions. Rises with income.</li>
+  <li><strong>Precautionary motive:</strong> Buffer for unexpected expenses. Rises with income.</li>
+  <li><strong>Speculative motive:</strong> Hold cash instead of bonds when interest rates expected to rise. Negatively related to the current interest rate.</li>
+</ul>
+<p>Summary: demand for money ↑ with income and price level; ↓ with interest rates.</p>
+
+<h2>1.4 Exogenous vs Endogenous Money Supply</h2>
+<ul>
+  <li><strong>Exogenous (traditional / central bank view):</strong> Central bank controls money supply from outside. Banking system lends out multiples via the "money multiplier." Central bank is master.</li>
+  <li><strong>Endogenous (Post-Keynesian / modern view):</strong> Banks CREATE money by making loans. Money supply is demand-driven — it expands when businesses borrow, contracts when they repay. Central bank sets the interest rate (price), not the quantity. Confirmed by the Bank of England (2014).</li>
+</ul>
+</section>
+
+<!-- FM2 -->
+<section id="fm2" style="display:none">
+<h1>Topic FM2: Monetary Policy</h1>
+
+<h2>2.1 Goals of Monetary Policy</h2>
+<ul>
+  <li><strong>Price stability:</strong> ~2% inflation target. ECB's PRIMARY mandate.</li>
+  <li><strong>Exchange rate stability:</strong> Avoid excessive currency swings harming trade.</li>
+  <li><strong>Economic growth:</strong> Support employment and GDP growth. US Fed has explicit "dual mandate" (inflation + employment).</li>
+  <li><strong>Bank sector liquidity:</strong> Lender of last resort — provide emergency liquidity to solvent banks. Bagehot principle: lend freely at a penalty rate against good collateral.</li>
+</ul>
+
+<h2>2.2 Conventional (Traditional) Instruments</h2>
+<ul>
+  <li><strong>Policy interest rate (repo/base rate):</strong> Rate at which commercial banks borrow overnight from the central bank. The MAIN tool. ↑ rate → higher borrowing costs → slow inflation.</li>
+  <li><strong>Open Market Operations (OMOs):</strong> Buy bonds → inject money (expansionary); sell bonds → withdraw money (contractionary). Most frequently used.</li>
+  <li><strong>Reserve requirements:</strong> Minimum % of deposits banks must hold as reserves. ↑ requirements → less lending capacity.</li>
+  <li><strong>Standing facilities:</strong> Deposit facility + marginal lending facility create an interest rate corridor.</li>
+</ul>
+
+<h2>2.3 Unconventional (Non-Traditional) Instruments</h2>
+<p>Used when conventional tools hit their limits (zero lower bound):</p>
+<ul>
+  <li><strong>Quantitative Easing (QE):</strong> Large-scale asset purchases to inject money and push down long-term rates. Used by Fed (2008), ECB (2015), Bank of Japan. Criticized for inflating asset prices.</li>
+  <li><strong>Forward Guidance:</strong> Signal future rate intentions to shape expectations today. ("Rates will stay low until 2025")</li>
+  <li><strong>Negative Interest Rates:</strong> Charge banks for holding excess reserves — push them to lend more. Used by ECB and Bank of Japan. Controversial.</li>
+  <li><strong>Targeted Lending (TLTRO):</strong> Cheap long-term loans to banks contingent on lending to real economy. ECB used extensively post-2014.</li>
+</ul>
+</section>
+
+<!-- FM3 -->
+<section id="fm3" style="display:none">
+<h1>Topic FM3: Public Finances</h1>
+
+<h2>3.1 Government Revenues and Expenditures</h2>
+<h3>Main Revenue Sources</h3>
+<ul>
+  <li>Taxes: personal income tax, corporate tax, VAT, excise duties, property taxes, capital gains taxes.</li>
+  <li>Social contributions: employer/employee contributions to pension, health, unemployment funds.</li>
+  <li>Non-tax revenues: fees, dividends from state-owned enterprises, EU grants.</li>
+</ul>
+<h3>Main Expenditure Categories</h3>
+<ul>
+  <li><strong>Social protection (largest):</strong> Pensions, unemployment benefits, disability.</li>
+  <li>Healthcare, Education, General public services, Defense.</li>
+  <li><strong>Interest payments on public debt:</strong> Significant for highly indebted countries.</li>
+</ul>
+<h3>Three Classification Systems</h3>
+<ul>
+  <li><strong>Economic:</strong> Current (salaries, goods, transfers) vs. Capital (investment) expenditure.</li>
+  <li><strong>Functional (COFOG):</strong> Groups spending by purpose — health, education, defense, etc.</li>
+  <li><strong>Accounting/Budgetary:</strong> Organizes by ministry or government unit.</li>
+</ul>
+
+<h2>3.2 Budget Deficit and Public Debt</h2>
+<div class="formula">Deficit = Expenditures − Revenues</div>
+<p>Governments borrow to cover deficits by issuing bonds. Chronic deficits accumulate into <strong>public debt</strong>.</p>
+<h3>Consequences of High Public Debt</h3>
+<ul>
+  <li><strong>Crowding out:</strong> Government borrowing competes with private sector for funds → ↑ interest rates → ↓ private investment.</li>
+  <li><strong>Interest burden:</strong> Debt service consumes growing share of budget.</li>
+  <li><strong>Sovereign risk / default risk:</strong> Investors demand higher yields → can spiral into debt crisis (e.g., Greece 2010–2012).</li>
+  <li><strong>Intergenerational equity:</strong> Future generations repay today's borrowing.</li>
+  <li><strong>Positive Keynesian view:</strong> Deficit spending in recessions is justified — run surpluses in good times, deficits in bad times.</li>
+</ul>
+
+<h2>3.3 Stability and Growth Pact (SGP) and Fiscal Rules</h2>
+<ul>
+  <li><strong>Deficit ≤ 3% of GDP</strong></li>
+  <li><strong>Public debt ≤ 60% of GDP</strong> (or declining at satisfactory pace)</li>
+</ul>
+<h3>Excessive Deficit Procedure (EDP)</h3>
+<ol>
+  <li>EC assessment of the breach (exceptional and temporary?)</li>
+  <li>Formal recommendations to correct within a timeline</li>
+  <li>Potential fines up to 0.5% of GDP for persistent breach</li>
+</ol>
+<p><strong>Fiscal Compact (2012):</strong> Structural deficit ≤ 0.5% of GDP; must be in national law. SGP suspended during COVID-19 (2020); reformed 2024 with country-specific paths.</p>
+</section>
+
+<!-- FM4 -->
+<section id="fm4" style="display:none">
+<h1>Topic FM4: Bretton Woods &amp; Economic Crises</h1>
+
+<h2>4.1 The Bretton Woods System (1944–1971)</h2>
+<ul>
+  <li>Fixed (but adjustable) exchange rates — all currencies pegged to USD.</li>
+  <li>USD convertible to gold at <strong>$35/oz</strong> (gold-exchange standard).</li>
+  <li><strong>IMF</strong> created for balance-of-payments support.</li>
+  <li><strong>World Bank (IBRD)</strong> created for reconstruction and development.</li>
+  <li>USD = global reserve currency ("exorbitant privilege" for the US).</li>
+</ul>
+
+<h2>4.2 Why the Gold-Exchange System Was Abandoned</h2>
+<p><strong>Triffin Dilemma:</strong> To supply enough USD for global trade, the US must run trade deficits — but deficits erode confidence in gold convertibility. A fatal contradiction.</p>
+<ul>
+  <li>US deficits from Vietnam War and Great Society programs.</li>
+  <li>Countries (especially France) demanded gold for their dollars.</li>
+  <li>Global USD holdings far exceeded US gold reserves.</li>
+  <li><strong>Nixon Shock (August 1971):</strong> Nixon suspended dollar-gold convertibility. → World moved to floating exchange rates by 1973.</li>
+</ul>
+
+<h2>4.3 Oil Crises of the 1970s</h2>
+<ul>
+  <li><strong>1st crisis (1973):</strong> OPEC embargo (Yom Kippur War) → oil prices quadrupled ($3 → $12/barrel).</li>
+  <li><strong>2nd crisis (1979):</strong> Iranian Revolution → oil rose to ~$35/barrel.</li>
+</ul>
+<h3>Economic Policy Consequences</h3>
+<ul>
+  <li><strong>Stagflation:</strong> High inflation + high unemployment simultaneously — defied the Phillips Curve. Keynesian demand management seemed helpless.</li>
+  <li><strong>Rise of supply-side economics &amp; monetarism</strong> (Friedman). Thatcher, Reagan era.</li>
+  <li><strong>Volcker Shock (1979–82):</strong> Fed rates raised to ~20% to break inflation; caused severe recession.</li>
+  <li>Energy efficiency &amp; diversification: nuclear, North Sea oil.</li>
+</ul>
+
+<h2>4.4 The 2007–2009 Global Financial Crisis</h2>
+<h3>Main Causes</h3>
+<ul>
+  <li>Subprime mortgage lending (NINJA loans — No Income, No Job, No Assets)</li>
+  <li>Securitization (MBS, CDOs) spread risk globally in disguised form</li>
+  <li>Rating agency failures — AAA ratings on toxic assets</li>
+  <li>Excessive bank leverage; shadow banking without regulation</li>
+  <li>US housing bubble burst (2006 peak)</li>
+</ul>
+<h3>Main Consequences</h3>
+<ul>
+  <li>Lehman Brothers collapse (Sept 2008) → global panic</li>
+  <li>Credit crunch, global recession, soaring unemployment</li>
+  <li>Government bailouts (TARP in US), massive QE programs</li>
+  <li>Regulatory reforms: Dodd-Frank Act, Basel III (higher capital requirements), stress testing</li>
+</ul>
+</section>
+
+<!-- FM5 -->
+<section id="fm5" style="display:none">
+<h1>Topic FM5: Financial Markets, Stock Exchanges, Securities &amp; Orders</h1>
+
+<h2>5.1 Financial Intermediary System</h2>
+<p>Intermediaries stand between savers (excess funds) and borrowers (need funds). They reduce transaction costs, pool risk, and transform maturities.</p>
+<ul>
+  <li><strong>Players:</strong> Commercial banks, investment banks, insurance companies, pension funds, mutual funds/ETFs, central bank.</li>
+  <li><strong>Money market:</strong> Short-term (&lt;1yr) — T-bills, commercial paper, EURIBOR.</li>
+  <li><strong>Capital market:</strong> Long-term — stocks and bonds.</li>
+  <li><strong>Primary market:</strong> New securities issued. <strong>Secondary market:</strong> Previously issued securities traded.</li>
+  <li><strong>OTC:</strong> Decentralized trading (bonds, derivatives, forex).</li>
+</ul>
+
+<h2>5.2 Securities Markets, Stock Exchanges &amp; IPO</h2>
+<p>A stock exchange is an organized marketplace (NYSE, NASDAQ, LSE, Euronext, BSE) where securities trade under regulated conditions.</p>
+<h3>IPO Process</h3>
+<ol>
+  <li>Hire underwriting investment bank</li>
+  <li>Due diligence + prospectus preparation</li>
+  <li>Roadshow — pitch to institutional investors</li>
+  <li>Book-building — collect orders, set offering price</li>
+  <li>Shares listed, trading begins</li>
+</ol>
+
+<h2>5.3 Securities and Share Types</h2>
+<ul>
+  <li><strong>Equities (stocks):</strong> Ownership stakes; dividends + capital gains; higher risk/return.</li>
+  <li><strong>Bonds (fixed income):</strong> Debt — coupon + principal at maturity; lower risk.</li>
+  <li><strong>Derivatives:</strong> Value derived from underlying asset (options, futures, swaps).</li>
+  <li><strong>Common shares:</strong> Voting rights, dividends when declared, last in liquidation.</li>
+  <li><strong>Preferred shares:</strong> Priority fixed dividends, no voting rights. Hybrid.</li>
+</ul>
+<h3>Key Indices</h3>
+<ul>
+  <li><strong>S&amp;P 500:</strong> 500 US companies, market-cap weighted. Most followed.</li>
+  <li><strong>DJIA:</strong> 30 large US companies, price-weighted.</li>
+  <li><strong>NASDAQ Composite:</strong> Technology-heavy US index.</li>
+  <li><strong>FTSE 100, DAX, BUX (Budapest).</strong></li>
+</ul>
+
+<h2>5.4 Order Types &amp; Key Concepts</h2>
+<ul>
+  <li><strong>Market order:</strong> Immediate execution at best price. Fast but uncertain price.</li>
+  <li><strong>Limit order:</strong> Only at specified price or better. Guarantees price, not execution.</li>
+  <li><strong>Stop-loss:</strong> Becomes market order when trigger price hit. Limits losses.</li>
+  <li><strong>Stop-limit:</strong> Becomes limit (not market) order at trigger. Avoids bad fills, risks non-execution.</li>
+  <li><strong>Short selling:</strong> Borrow &amp; sell shares, buy back cheaper. Unlimited loss risk.</li>
+  <li><strong>Margin trading:</strong> Borrow from broker to amplify positions.</li>
+  <li><strong>Market cap:</strong> Share Price × Shares Outstanding.</li>
+</ul>
+
+<h2>5.5 Stock Market Frauds</h2>
+<ul>
+  <li><strong>Pump &amp; Dump:</strong> Inflate price via false claims, sell at peak. Common with penny stocks.</li>
+  <li><strong>Ponzi Scheme:</strong> Pay old investors with new investors' money. Madoff = $65bn.</li>
+  <li><strong>Insider Trading:</strong> Trade on material non-public information. Illegal.</li>
+  <li><strong>Front-running:</strong> Broker trades own account before filling large client orders.</li>
+  <li><strong>Wash Trading:</strong> Simultaneous buy/sell to fake volume and manipulate prices.</li>
+</ul>
+</section>
+
+<!-- FM6 -->
+<section id="fm6" style="display:none">
+<h1>Topic FM6: CAPM and Other Factor Models</h1>
+
+<h2>6.1 Risk and Return</h2>
+<ul>
+  <li><strong>Return:</strong> (P₁ − P₀ + D) / P₀. Higher return always comes with higher risk.</li>
+  <li><strong>Systematic (market) risk:</strong> Affects entire market — recessions, wars, rate changes. CANNOT be diversified away. Measured by beta (β).</li>
+  <li><strong>Unsystematic (idiosyncratic) risk:</strong> Company-specific. CAN be eliminated by diversification.</li>
+</ul>
+<div class="formula">Total Risk = Systematic Risk + Unsystematic Risk</div>
+
+<h2>6.2 Efficient Market Hypothesis (EMH)</h2>
+<p>Eugene Fama (1970): Prices reflect all available information → impossible to consistently beat the market.</p>
+<ul>
+  <li><strong>Weak form:</strong> Prices reflect all past prices. Technical analysis can't generate excess returns.</li>
+  <li><strong>Semi-strong:</strong> Prices reflect all public info. Fundamental analysis can't generate excess returns.</li>
+  <li><strong>Strong form:</strong> Prices reflect ALL info including private. Even insiders can't beat the market consistently.</li>
+</ul>
+<div class="callout">Evidence for EMH: Most active managers underperform after fees. Evidence against: momentum, value premium, calendar anomalies suggest some predictability.</div>
+
+<h2>6.3 Markowitz and Portfolio Theory</h2>
+<ul>
+  <li><strong>Correlation (ρ):</strong> Lower correlation between assets → greater diversification benefit.</li>
+  <li><strong>Efficient Frontier:</strong> Portfolios offering highest expected return for each risk level.</li>
+  <li><strong>Capital Market Line (CML):</strong> Optimal combinations of risk-free asset + market portfolio.</li>
+</ul>
+
+<h2>6.4 CAPM</h2>
+<h3>Assumptions</h3>
+<ul>
+  <li>Rational, mean-variance optimizing investors.</li>
+  <li>Homogeneous expectations; no taxes or transaction costs.</li>
+  <li>Unlimited borrowing/lending at the risk-free rate.</li>
+</ul>
+<h3>Beta (β)</h3>
+<ul>
+  <li>β = 1: moves with market. β &gt; 1: more volatile (tech). β &lt; 1: defensive (utilities). β = 0: uncorrelated (cash).</li>
+</ul>
+<div class="formula">E(Rᵢ) = Rƒ + βᵢ × (E(Rₘ) − Rƒ)</div>
+<p>Security Market Line (SML) plots E(R) vs β. Criticism: beta alone doesn't fully explain returns empirically.</p>
+
+<h2>6.5 Other Factor Models</h2>
+<h3>Fama-French 3-Factor (1992)</h3>
+<div class="formula">E(R) = Rƒ + β₁(Rₘ−Rƒ) + β₂·SMB + β₃·HML</div>
+<ul>
+  <li><strong>SMB (Small Minus Big):</strong> Small-cap stocks historically outperform large-cap.</li>
+  <li><strong>HML (High Minus Low):</strong> Value stocks (high book/market) outperform growth.</li>
+</ul>
+<h3>Fama-French 5-Factor (2015) adds:</h3>
+<ul>
+  <li><strong>RMW:</strong> Profitability (robust minus weak)</li>
+  <li><strong>CMA:</strong> Investment (conservative minus aggressive)</li>
+</ul>
+<h3>Carhart 4-Factor adds:</h3>
+<ul><li><strong>Momentum (WML):</strong> Recent winners continue to outperform short-term.</li></ul>
+</section>
+
+<!-- FM7 -->
+<section id="fm7" style="display:none">
+<h1>Topic FM7: Fundamental Analysis</h1>
+
+<h2>7.1 Macroeconomic and Industry Analysis</h2>
+<p>Top-down approach: Economy → Industry → Company.</p>
+<ul>
+  <li>GDP growth, inflation, interest rates, exchange rates, employment drive corporate performance.</li>
+</ul>
+<h3>Business Cycle Stages and Sector Rotation</h3>
+<ul>
+  <li><strong>Recovery (early):</strong> Financials, consumer discretionary, technology.</li>
+  <li><strong>Expansion (mid):</strong> Industrials, materials, energy.</li>
+  <li><strong>Peak (late):</strong> Energy, materials, utilities.</li>
+  <li><strong>Recession:</strong> Defensives — healthcare, consumer staples, utilities.</li>
+</ul>
+
+<h2>7.2 Equity Valuation Models</h2>
+<h3>Comparables / Multiples</h3>
+<ul>
+  <li><strong>P/E Ratio:</strong> Price / EPS. Most used. Problems: affected by accounting, useless with negative earnings, ignores growth.</li>
+  <li><strong>P/B Ratio:</strong> Price / Book value per share.</li>
+  <li><strong>EV/EBITDA:</strong> Better for comparing different capital structures.</li>
+</ul>
+<h3>CAPE (Shiller P/E)</h3>
+<p>Price / 10-year average inflation-adjusted earnings. Smooths cycles. High CAPE → lower future returns historically.</p>
+<h3>Dividend Discount Model (DDM / Gordon Growth)</h3>
+<div class="formula">P₀ = D₁ / (r − g)</div>
+<p>D₁ = next dividend, r = required return (from CAPM), g = constant growth rate. Works for stable dividend payers. Very sensitive to g and r assumptions.</p>
+<h3>PVGO</h3>
+<div class="formula">P₀ = E₁/r + PVGO</div>
+<p>Separates value in place from growth opportunities.</p>
+<h3>Free Cash Flow / DCF</h3>
+<p>Discount future free cash flows at WACC. Most comprehensive but sensitive to terminal value assumptions (often 70–80% of total value).</p>
+
+<h2>7.3 Financial Statement Analysis</h2>
+<h3>Liquidity</h3>
+<ul>
+  <li>Current Ratio = CA / CL</li>
+  <li>Quick Ratio = (CA − Inventory) / CL</li>
+</ul>
+<h3>Profitability</h3>
+<ul>
+  <li>ROE = Net Income / Equity · ROA = Net Income / Assets</li>
+  <li>Net Margin = Net Income / Revenue</li>
+</ul>
+<h3>Leverage</h3>
+<ul>
+  <li>D/E ratio · Interest Coverage = EBIT / Interest Expense (&gt; 3 = comfortable)</li>
+</ul>
+<h3>EVA</h3>
+<div class="formula">EVA = NOPAT − (WACC × Invested Capital)</div>
+<p>Positive EVA = value being created above cost of capital.</p>
+<h3>DuPont Analysis</h3>
+<div class="formula">ROE = Net Margin × Asset Turnover × Equity Multiplier</div>
+<p>Diagnoses WHY ROE changed: better margins? efficiency? or just more leverage?</p>
+</section>
+
+<!-- FM8 -->
+<section id="fm8" style="display:none">
+<h1>Topic FM8: Portfolio Management &amp; Performance Evaluation</h1>
+
+<h2>8.1 Margin of Safety, Kelly Criterion, Stop-Loss</h2>
+<ul>
+  <li><strong>Margin of Safety (Graham/Buffett):</strong> Buy only when price is significantly below intrinsic value. The gap protects against errors.</li>
+  <li><strong>Kelly Criterion: f* = (bp − q) / b</strong><br>f* = fraction to invest, b = net odds, p = win probability, q = 1−p. Over-betting leads to ruin. Practitioners often use "half-Kelly."</li>
+  <li><strong>Stop-Loss:</strong> Preset sell rule if price drops by a set amount (e.g., 10%). Limits downside.</li>
+</ul>
+
+<h2>8.2 Principal Investment Strategies</h2>
+<ul>
+  <li><strong>Value Investing:</strong> Buy below intrinsic value; wait for rerating. (Graham, Buffett)</li>
+  <li><strong>Growth Investing:</strong> Buy fast-growing companies, even at high valuations.</li>
+  <li><strong>Momentum:</strong> Buy recent winners, sell recent losers.</li>
+  <li><strong>Passive / Index:</strong> Track market index. Low cost; outperforms most active managers over time.</li>
+  <li><strong>Arbitrage:</strong> Exploit price differences for same asset in different markets.</li>
+  <li><strong>Factor Investing (Smart Beta):</strong> Systematically target factors (value, size, momentum, quality).</li>
+</ul>
+
+<h2>8.3 Portfolio Management as an Activity</h2>
+<ul>
+  <li><strong>Buy-side:</strong> Asset managers, pension funds, hedge funds — invest capital.</li>
+  <li><strong>Sell-side:</strong> Investment banks, brokers — research, execute, underwrite.</li>
+</ul>
+<h3>Process</h3>
+<ol>
+  <li><strong>Investment Policy Statement (IPS):</strong> Return objective, risk tolerance, liquidity needs, time horizon, legal constraints, tax.</li>
+  <li><strong>Asset Allocation:</strong> Split across asset classes. Accounts for ~90% of return variability.</li>
+  <li><strong>Security Selection:</strong> Choose specific securities within each class.</li>
+  <li><strong>Implementation + Rebalancing:</strong> Execute trades; restore target allocation when drift occurs.</li>
+</ol>
+<p><strong>Active vs Passive:</strong> Active aims to beat benchmark (higher fees, most underperform). Passive tracks an index (very low cost, ~market returns).</p>
+
+<h2>8.4 Performance Evaluation &amp; Risk Measures</h2>
+<h3>Attribution (Brinson Model)</h3>
+<p>Decomposes portfolio return vs. benchmark into: Allocation effect + Selection effect + Interaction effect.</p>
+<h3>Risk-Adjusted Performance Ratios</h3>
+<ul>
+  <li><strong>Sharpe = (Rₚ − Rƒ) / σₚ</strong> — Return per unit of TOTAL risk. Use for standalone portfolio evaluation.</li>
+  <li><strong>Treynor = (Rₚ − Rƒ) / βₚ</strong> — Return per unit of SYSTEMATIC risk. Use when portfolio is part of a larger diversified pool.</li>
+  <li><strong>Jensen's Alpha = Rₚ − [Rƒ + βₚ(Rₘ − Rƒ)]</strong> — Excess return above CAPM. α &gt; 0 = manager added value.</li>
+  <li><strong>Tracking Error:</strong> σ(Rₚ − Rb). Deviation from benchmark. High TE = active; near-zero TE = passive.</li>
+  <li><strong>Information Ratio = (Rₚ − Rb) / TE</strong> — Active return per unit of active risk. IR &gt; 0.5 = good; IR &gt; 1 = excellent.</li>
+</ul>
+</section>
+
+<!-- MGT1 -->
+<section id="mgt1" style="display:none">
+<div class="part-banner">Part B — Management</div>
+<h1>Topic MGT1: Mathematical Statistics</h1>
+
+<h2>1.1 Descriptive Statistics</h2>
+<h3>Central Tendency</h3>
+<ul>
+  <li><strong>Mean:</strong> Sum / n. Sensitive to outliers.</li>
+  <li><strong>Median:</strong> Middle value when sorted. Robust to outliers (better for income data).</li>
+  <li><strong>Mode:</strong> Most frequent value.</li>
+</ul>
+<h3>Dispersion</h3>
+<ul>
+  <li><strong>Variance:</strong> Average squared deviation from mean.</li>
+  <li><strong>Standard deviation:</strong> √variance. Same unit as data. Most commonly used.</li>
+  <li><strong>IQR (Interquartile Range):</strong> Q3 − Q1. Middle 50% range. Robust to outliers.</li>
+</ul>
+<h3>Shape</h3>
+<ul>
+  <li><strong>Skewness:</strong> Positive skew = long right tail (most values low, few very high).</li>
+  <li><strong>Kurtosis:</strong> High kurtosis = "fat tails" = more extreme values than normal distribution.</li>
+</ul>
+<h3>Main Representation Methods</h3>
+<ul>
+  <li>Histograms (frequency distribution), Box plots (median + quartiles + outliers), Bar charts (categories), Scatter plots (two-variable relationships).</li>
+</ul>
+
+<h2>1.2 Estimation Theory</h2>
+<p><strong>Point estimate:</strong> Single value to estimate a population parameter (e.g., sample mean estimates population mean).</p>
+<h3>Desirable Properties of Estimators</h3>
+<ul>
+  <li><strong>Unbiasedness:</strong> No systematic over- or under-estimation.</li>
+  <li><strong>Efficiency:</strong> Minimum variance among all unbiased estimators.</li>
+  <li><strong>Consistency:</strong> Converges to true parameter as sample size ↑.</li>
+</ul>
+<h3>Confidence Intervals</h3>
+<div class="formula">CI = x̄ ± z(α/2) × (σ / √n)</div>
+<p>A 95% CI means: if repeated sampling 100 times, 95 intervals would contain the true parameter. Larger sample → narrower CI.</p>
+
+<h2>1.3 Hypothesis Testing</h2>
+<ol>
+  <li>State H₀ (null) and H₁ (alternative).</li>
+  <li>Choose significance level α (typically 0.05).</li>
+  <li>Calculate test statistic from sample data.</li>
+  <li>Compare to critical value OR calculate p-value.</li>
+  <li>Reject H₀ if p-value &lt; α.</li>
+</ol>
+<h3>Types of Errors</h3>
+<ul>
+  <li><strong>Type I Error (α, false positive):</strong> Reject H₀ when it's actually true.</li>
+  <li><strong>Type II Error (β, false negative):</strong> Fail to reject H₀ when it's actually false.</li>
+  <li><strong>Power = 1 − β:</strong> Probability of correctly detecting a true effect. Increases with larger n.</li>
+</ul>
+<h3>Common Tests</h3>
+<ul>
+  <li><strong>z-test:</strong> Known variance, large samples.</li>
+  <li><strong>t-test:</strong> Unknown variance. One-sample, two-sample, paired.</li>
+  <li><strong>Chi-square (χ²):</strong> Independence of categorical variables or goodness of fit.</li>
+  <li><strong>F-test / ANOVA:</strong> Equality of variances or means across groups.</li>
+</ul>
+
+<h2>1.4 Correlation and Regression</h2>
+<p><strong>Pearson r:</strong> −1 to +1. Strength and direction of linear relationship. <em>Correlation ≠ causation!</em></p>
+<h3>Simple Linear Regression</h3>
+<div class="formula">Y = β₀ + β₁X + ε</div>
+<h3>OLS Assumptions (BLUE)</h3>
+<ul>
+  <li>Linearity · Independence (no autocorrelation) · Homoscedasticity (constant error variance) · Normality of errors · No perfect multicollinearity</li>
+</ul>
+<ul>
+  <li><strong>R²:</strong> Proportion of variance in Y explained by the model.</li>
+  <li><strong>F-test:</strong> Overall model significance.</li>
+  <li><strong>t-test on coefficients:</strong> Is each β significantly different from zero?</li>
+</ul>
+</section>
+
+<!-- MGT2 -->
+<section id="mgt2" style="display:none">
+<h1>Topic MGT2: Management Theories and Methods</h1>
+
+<h2>2.1 Managerial Skills (Katz)</h2>
+<ul>
+  <li><strong>Technical:</strong> Specific knowledge for specialized tasks. Most important for first-line managers.</li>
+  <li><strong>Human (interpersonal):</strong> Work with, motivate, and lead people. Critical at ALL levels.</li>
+  <li><strong>Conceptual:</strong> See organization holistically, think strategically. Most important for top executives.</li>
+</ul>
+<p><strong>Good examples:</strong> Effective delegation, clear communication, active listening, constructive feedback.<br>
+<strong>Bad examples:</strong> Micromanagement, poor communication, favoritism, lack of feedback.</p>
+
+<h2>2.2 Organizational Culture — Handy's Types</h2>
+<ul>
+  <li><strong>Power (Zeus):</strong> Centralized power, fast decisions, informal. Small entrepreneurial firms.</li>
+  <li><strong>Role (Apollo):</strong> Rules, procedures, defined roles. Bureaucratic, stable. Government, banks.</li>
+  <li><strong>Task (Athena):</strong> Focus on the job; project teams. Flexible. Consulting, R&amp;D.</li>
+  <li><strong>Person (Dionysus):</strong> Individuals central; org serves them. Law firms, academia.</li>
+</ul>
+
+<h2>2.3 Quinn's Competing Values Framework (CVF)</h2>
+<p>Two axes: (Internal vs External) × (Flexibility vs Control)</p>
+<ul>
+  <li><strong>Clan:</strong> Internal + Flexible. Family-like, collaborative, loyalty.</li>
+  <li><strong>Adhocracy:</strong> External + Flexible. Innovative, entrepreneurial. (Tech start-ups)</li>
+  <li><strong>Market:</strong> External + Control. Results-driven, competitive.</li>
+  <li><strong>Hierarchy:</strong> Internal + Control. Formal, rules-based. (Government)</li>
+</ul>
+<p><strong>Structure–culture fit:</strong> Bureaucratic → Role/Hierarchy · Matrix → Task/Adhocracy · Flat → Power/Clan</p>
+
+<h2>2.4 Motivational Theories</h2>
+<h3>Maslow's Hierarchy of Needs (1943)</h3>
+<p>Physiological → Safety → Social → Esteem → Self-actualization. Lower needs must be met first. Once satisfied, a need no longer motivates.</p>
+<h3>Herzberg's Two-Factor Theory (1959)</h3>
+<ul>
+  <li><strong>Hygiene factors:</strong> Salary, conditions, security. Prevent dissatisfaction but DON'T motivate.</li>
+  <li><strong>Motivators:</strong> Achievement, recognition, responsibility, growth. CREATE satisfaction and motivation.</li>
+</ul>
+<h3>McClelland's Three Needs (1961)</h3>
+<ul>
+  <li><strong>Achievement (nAch):</strong> Excel, meet challenging goals. Prefers moderate-risk tasks.</li>
+  <li><strong>Affiliation (nAff):</strong> Relationships, belonging, harmony.</li>
+  <li><strong>Power (nPow):</strong> Influence others. Institutional (org-focused) vs. personal (dominance).</li>
+</ul>
+<h3>Vroom's Expectancy Theory (1964)</h3>
+<div class="formula">Motivation = Expectancy × Instrumentality × Valence</div>
+<ul>
+  <li><strong>Expectancy:</strong> "Will effort lead to performance?"</li>
+  <li><strong>Instrumentality:</strong> "Will performance lead to reward?"</li>
+  <li><strong>Valence:</strong> "Do I value that reward?"</li>
+</ul>
+<h3>Adams' Equity Theory (1963)</h3>
+<p>People compare their Input/Output ratio to others'. Inequity → reduce effort, demand raise, or leave.</p>
+<h3>Locke's Goal-Setting Theory (1968)</h3>
+<p>Specific, challenging goals → higher performance. SMART goals: Specific, Measurable, Achievable, Relevant, Time-bound. Feedback is essential.</p>
+<h3>Skinner's Reinforcement Theory</h3>
+<ul>
+  <li><strong>Positive reinforcement:</strong> Reward desired behavior → repeat it.</li>
+  <li><strong>Negative reinforcement:</strong> Remove unpleasant condition when desired behavior occurs.</li>
+  <li><strong>Punishment:</strong> Negative consequence for undesired behavior.</li>
+  <li><strong>Extinction:</strong> Ignore undesired behavior so it fades.</li>
+</ul>
+
+<h2>2.5 Leadership Styles</h2>
+<h3>Lewin's Three Styles (1939)</h3>
+<ul>
+  <li><strong>Autocratic:</strong> Leader decides alone. Use in crisis, inexperienced teams, safety-critical settings.</li>
+  <li><strong>Democratic:</strong> Team involved. Use when team is capable and engaged.</li>
+  <li><strong>Laissez-faire:</strong> Full autonomy. Use with highly skilled self-motivated professionals. Fails with inexperienced teams.</li>
+</ul>
+<h3>Tannenbaum-Schmidt Continuum (1958)</h3>
+<p>Spectrum from boss-centered to subordinate-centered authority. Seven points from "manager announces decision" to "team decides within limits."</p>
+<h3>Ohio State Model (1940s–50s)</h3>
+<ul>
+  <li><strong>Initiating Structure:</strong> Organizes work, assigns tasks, defines roles. (Task-focused)</li>
+  <li><strong>Consideration:</strong> Shows concern for followers, builds trust. (People-focused)</li>
+</ul>
+<p>The two dimensions are INDEPENDENT — you can be high on both. High-high generally most effective.</p>
+<h3>Blake-Mouton Managerial Grid (1964)</h3>
+<p>9×9 grid: x = Concern for Production, y = Concern for People.</p>
+<ul>
+  <li>(1,1) Impoverished · (9,1) Authority-Compliance · (1,9) Country Club · (5,5) Middle-of-the-road · <strong>(9,9) Team Management — IDEAL</strong></li>
+</ul>
+<h3>Hersey-Blanchard Situational Leadership (1969)</h3>
+<ul>
+  <li><strong>S1 Telling (D1 — low competence, high commitment):</strong> High task, low relationship.</li>
+  <li><strong>S2 Selling/Coaching (D2 — some competence, low commitment):</strong> High task AND relationship.</li>
+  <li><strong>S3 Participating (D3 — high competence, variable commitment):</strong> Low task, high relationship.</li>
+  <li><strong>S4 Delegating (D4 — high competence, high commitment):</strong> Low task, low relationship.</li>
+</ul>
+</section>
+
+<!-- MGT3 -->
+<section id="mgt3" style="display:none">
+<h1>Topic MGT3: Segmentation, Targeting and Positioning (STP)</h1>
+
+<h2>3.1 Market Segmentation</h2>
+<p>Dividing a heterogeneous market into distinct groups with similar needs who respond similarly to a marketing mix.</p>
+<h3>Segmentation Criteria</h3>
+<ul>
+  <li><strong>Geographic:</strong> Country, region, city, climate. (McDonald's adapts menu by country)</li>
+  <li><strong>Demographic:</strong> Age, gender, income, education, family size. Most commonly used.</li>
+  <li><strong>Psychographic:</strong> Personality, values, lifestyle. (REI targets outdoor enthusiasts, not just "adults 25–45")</li>
+  <li><strong>Behavioral:</strong> Usage rate, loyalty, benefits sought, occasion. (Airlines: business vs. leisure)</li>
+</ul>
+<p>Effective segments must be: <strong>Measurable, Accessible, Substantial, Differentiable, Actionable.</strong></p>
+
+<h2>3.2 The STP Process</h2>
+<ol>
+  <li><strong>Segment:</strong> Identify and profile distinct groups.</li>
+  <li><strong>Target:</strong> Evaluate attractiveness and select segments to serve.</li>
+  <li><strong>Position:</strong> Establish a distinct, desirable place in the consumer's mind.</li>
+</ol>
+<h3>Targeting Strategies</h3>
+<ul>
+  <li><strong>Undifferentiated (mass):</strong> One offer for all. (Ford Model T: "any color as long as it's black")</li>
+  <li><strong>Differentiated:</strong> Different offers per segment. (P&amp;G: multiple shampoo brands)</li>
+  <li><strong>Concentrated (niche):</strong> Focus on one segment. (Rolls-Royce: ultra-luxury)</li>
+  <li><strong>Micromarketing:</strong> Individual personalization via big data.</li>
+</ul>
+<h3>Positioning Dimensions</h3>
+<ul>
+  <li>Quality, Price, Features/Attributes, Benefits, User, Competitor</li>
+</ul>
+
+<h2>3.3 Five Positioning Strategies</h2>
+<ol>
+  <li><strong>Attribute:</strong> BMW — "The Ultimate Driving Machine" (performance/engineering).</li>
+  <li><strong>Benefit:</strong> Colgate — "Cavity protection" (what it does for you).</li>
+  <li><strong>Use/Application:</strong> Red Bull — positioned for energy-demanding activities.</li>
+  <li><strong>User:</strong> Dove — "For real women" (celebrates natural beauty).</li>
+  <li><strong>Competitor:</strong> Avis — "We're #2, we try harder." 7-Up — "The Un-Cola."</li>
+</ol>
+
+<h2>3.4 Perceptual Map</h2>
+<p>A 2D visual diagram plotting brands based on how consumers perceive them along two key dimensions.</p>
+<h3>How to Build It</h3>
+<ol>
+  <li>Select two key differentiating attributes (e.g., price vs. quality).</li>
+  <li>Survey consumers on each brand's position.</li>
+  <li>Plot each brand as a point.</li>
+  <li>Identify clusters, competitive gaps, and white spaces (unoccupied positions with potential).</li>
+</ol>
+<p><strong>Example:</strong> Car market. Axes: Sporty ↔ Conservative (x) and Practical ↔ Luxury (y).<br>
+Ferrari = sporty + luxury · Toyota Corolla = conservative + practical · BMW = sporty + luxury · Dacia = conservative + practical (cheaper).</p>
+<p>White space = potential positioning opportunity if consumer desire exists there.</p>
+</section>
+
+<!-- MGT4 -->
+<section id="mgt4" style="display:none">
+<h1>Topic MGT4: Ensuring Quality in Organizational Operations</h1>
+
+<h2>4.1 ISO 9000 Family of Standards</h2>
+<ul>
+  <li><strong>ISO 9000:</strong> Vocabulary and fundamental concepts.</li>
+  <li><strong>ISO 9001:</strong> Requirements for QMS — the CERTIFICATION standard. Organizations demonstrate ability to consistently provide products/services meeting customer and regulatory requirements.</li>
+  <li><strong>ISO 9004:</strong> Guidelines for sustained organizational success (not for certification).</li>
+  <li><strong>ISO 19011:</strong> Auditing guidelines.</li>
+</ul>
+<h3>7 Quality Management Principles (ISO 9001:2015)</h3>
+<ol>
+  <li>Customer focus · 2. Leadership · 3. People engagement · 4. Process approach · 5. Improvement (PDCA) · 6. Evidence-based decisions · 7. Relationship management</li>
+</ol>
+<h3>PDCA Cycle (Deming Cycle)</h3>
+<ul>
+  <li><strong>Plan:</strong> Identify objectives and processes needed.</li>
+  <li><strong>Do:</strong> Implement the plan.</li>
+  <li><strong>Check:</strong> Monitor and measure results.</li>
+  <li><strong>Act:</strong> Take actions to improve. Then repeat.</li>
+</ul>
+
+<h2>4.2 Six Sigma and Lean Six Sigma</h2>
+<p>Six Sigma: Data-driven methodology to eliminate defects. Target: ≤ 3.4 DPMO (defects per million opportunities) = 6σ from mean.</p>
+<h3>DMAIC Process</h3>
+<ul>
+  <li><strong>Define:</strong> Problem, customer requirements (CTQ), scope.</li>
+  <li><strong>Measure:</strong> Baseline current process performance.</li>
+  <li><strong>Analyze:</strong> Find root causes of defects and variation.</li>
+  <li><strong>Improve:</strong> Develop and implement solutions.</li>
+  <li><strong>Control:</strong> Sustain gains; standardize and monitor.</li>
+</ul>
+<p><strong>Belt system:</strong> White → Yellow → Green Belt → Black Belt (project leaders) → Master Black Belt.</p>
+<h3>Lean</h3>
+<p>Eliminate waste (muda). 8 wastes — TIMWOODS: Transportation, Inventory, Motion, Waiting, Overproduction, Overprocessing, Defects, Skills (underutilized).</p>
+<h3>Lean Six Sigma</h3>
+<p>Combines both: Lean = speed/waste elimination + Six Sigma = quality/variation reduction. More powerful than either alone.</p>
+
+<h2>4.3 Organizational Self-Evaluation</h2>
+<h3>EFQM Excellence Model</h3>
+<ul>
+  <li><strong>Enablers:</strong> Leadership, People, Strategy, Partnerships &amp; Resources, Processes (HOW).</li>
+  <li><strong>Results:</strong> People, Customer, Society, Business Results (WHAT).</li>
+</ul>
+<p>Self-assess → identify gaps → prioritize improvements → implement → reassess. The Malcolm Baldrige Award (USA) is a similar framework with 7 categories.</p>
+</section>
+
+<!-- MGT5 -->
+<section id="mgt5" style="display:none">
+<h1>Topic MGT5: Process Management</h1>
+
+<h2>5.1 Methods for Recording and Monitoring Processes</h2>
+<h3>1. Flowchart</h3>
+<p>Standard shapes (ovals, rectangles, diamonds) to visualize process step-by-step.<br>
+✓ Simple, visual, easy to communicate. ✗ Doesn't show who does what; complex processes become messy.</p>
+<h3>2. Swim Lane Diagram</h3>
+<p>Flowchart divided into lanes per person/department/system. Shows WHO does WHAT and where handoffs occur.<br>
+✓ Shows responsibility and handoff problems. ✗ Unwieldy with many lanes.</p>
+<h3>3. SIPOC Diagram</h3>
+<p>Suppliers → Inputs → Process → Outputs → Customers. High-level overview.<br>
+✓ Bird's-eye view, clarifies scope. ✗ Too high-level for detailed analysis.</p>
+<h3>4. Value Stream Mapping (VSM)</h3>
+<p>Lean tool mapping all process steps + information flows + key metrics. Shows value-added vs. waste.<br>
+✓ Clearly identifies waste, shows full picture. ✗ Time-consuming; requires training; less useful for non-repetitive processes.</p>
+
+<h2>5.2 Failure Analysis Methods</h2>
+<h3>1. FMEA (Failure Mode and Effects Analysis)</h3>
+<p>PROACTIVE. Identify potential failures BEFORE they happen. RPN = Severity × Occurrence × Detection. Address highest RPNs.<br>
+✓ Prevents failures, quantifies risk. ✗ Time-consuming, expert-dependent.</p>
+<h3>2. FTA (Fault Tree Analysis)</h3>
+<p>TOP-DOWN deductive. Start from undesired event, work down using AND/OR logic gates to find root cause combinations.<br>
+✓ Systematic, shows failure combinations. ✗ Complex, misses dynamic failure sequences.</p>
+<h3>3. 5 Whys</h3>
+<p>Ask "Why?" five times until root cause is reached. Simple, conversational.<br>
+✓ Fast, no tools needed, gets to root cause. ✗ Can give different results depending on who asks; not rigorous for complex systems.</p>
+<h3>4. Ishikawa / Fishbone Diagram</h3>
+<p>Problem = fish "head"; causes branch as "bones." 6M categories: Man, Machine, Method, Material, Measurement, Mother Nature.<br>
+✓ Good for team brainstorming, explores multiple causes. ✗ No prioritization; subjective.</p>
+
+<h2>5.3 Process Improvement Models — Comparison</h2>
+<ul>
+  <li><strong>Kaizen:</strong> Incremental, continuous, bottom-up. Low cost. ✗ Cannot achieve radical change.</li>
+  <li><strong>PDCA (Deming):</strong> Simple iterative cycle. Universal. Good for routine improvement.</li>
+  <li><strong>DMAIC (Six Sigma):</strong> Statistical, rigorous, for significant quality problems. ✗ Complex, requires Black Belts.</li>
+  <li><strong>BPR (Business Process Reengineering):</strong> Radical redesign from scratch. High potential reward. ✗ High failure rate, disruptive, ignores human factors.</li>
+</ul>
+</section>
+
+<!-- MGT6 -->
+<section id="mgt6" style="display:none">
+<h1>Topic MGT6: Management of Customer Demand and Satisfaction</h1>
+
+<h2>6.1 Forecasting Methods</h2>
+<h3>Qualitative (judgment-based, little/no data)</h3>
+<ul>
+  <li><strong>Expert judgment / Sales force composite:</strong> Fast but subjective.</li>
+  <li><strong>Delphi method:</strong> Anonymous iterative expert surveys until consensus. Reduces groupthink.</li>
+  <li><strong>Market research / Consumer surveys:</strong> Direct, but expensive and time-consuming.</li>
+</ul>
+<h3>Quantitative (require historical data)</h3>
+<ul>
+  <li><strong>Naive forecast:</strong> F(t) = D(t-1). Baseline only.</li>
+  <li><strong>Moving Average:</strong> Average of last n periods. Smooths noise, lagging indicator.</li>
+  <li><strong>Exponential Smoothing:</strong> F(t) = α·D(t-1) + (1-α)·F(t-1). Higher α = more responsive to recent data.</li>
+  <li><strong>Holt's method:</strong> Handles linear trends. Holt-Winters handles trend + seasonality.</li>
+  <li><strong>Regression:</strong> Relates demand to drivers (price, GDP, ad spend).</li>
+  <li><strong>ARIMA:</strong> Statistical time-series model. Accurate but complex.</li>
+</ul>
+
+<h2>6.2 Evaluation of Forecast Errors</h2>
+<ul>
+  <li><strong>Error e = Actual − Forecast</strong></li>
+  <li><strong>MAD:</strong> Mean Absolute Deviation = avg |error|. Easy to interpret, same units as demand.</li>
+  <li><strong>MSE:</strong> Mean Squared Error = avg (error)². Penalizes large errors more.</li>
+  <li><strong>MAPE:</strong> avg |error/actual| × 100%. Useful for cross-product comparison. Avoid when actual can be zero.</li>
+  <li><strong>Bias:</strong> Systematic over/under-forecasting. Should be zero for a good forecast.</li>
+</ul>
+<h3>Consequences of Errors</h3>
+<ul>
+  <li><strong>Over-forecast:</strong> Excess inventory → holding costs, obsolescence, capital tied up.</li>
+  <li><strong>Under-forecast:</strong> Stockouts → lost sales, emergency orders, customer dissatisfaction.</li>
+  <li><strong>Bullwhip effect:</strong> Small retail demand variations amplify into large swings upstream.</li>
+</ul>
+
+<h2>6.3 Capacity to Satisfy Customer Needs</h2>
+<ul>
+  <li><strong>Long-term capacity:</strong> Facilities, equipment, technology (years ahead; capital-intensive).</li>
+  <li><strong>Medium-term:</strong> Workforce, shifts, outsourcing (months).</li>
+  <li><strong>Short-term:</strong> Scheduling, overtime, temp workers (days to weeks).</li>
+</ul>
+<div class="formula">Capacity Utilization = (Actual Output / Design Capacity) × 100%</div>
+<p>100% utilization leaves no buffer for variability — not ideal.</p>
+<h3>Modification Options</h3>
+<ul>
+  <li><strong>Chase strategy:</strong> Vary capacity to match demand (hire/fire, temp workers). Flexible but can hurt morale.</li>
+  <li><strong>Level strategy:</strong> Constant capacity; use inventory buffers.</li>
+  <li><strong>Demand management:</strong> Yield management (airlines, hotels), reservations, promotions in slow periods.</li>
+  <li><strong>Increase capacity:</strong> Overtime, subcontracting, new equipment, new facilities.</li>
+</ul>
+</section>
+
+<!-- MGT7 -->
+<section id="mgt7" style="display:none">
+<h1>Topic MGT7: Inventory and Supply Management</h1>
+
+<h2>7.1 Types of Inventory and Costs</h2>
+<h3>Types of Inventory</h3>
+<ul>
+  <li>Raw materials · Work-in-Process (WIP) · Finished goods · MRO (Maintenance, Repair, Operating) supplies</li>
+</ul>
+<h3>Reasons for Holding</h3>
+<ul>
+  <li><strong>Cycle stock:</strong> Ordering in batches rather than one unit at a time.</li>
+  <li><strong>Safety stock:</strong> Buffer against demand uncertainty and supplier variability.</li>
+  <li><strong>Anticipation stock:</strong> Build up before predictable demand spikes (seasonal).</li>
+  <li><strong>Pipeline stock:</strong> In transit or waiting to be processed.</li>
+</ul>
+<h3>Inventory Costs</h3>
+<ul>
+  <li><strong>Holding/carrying:</strong> Storage, insurance, capital opportunity cost, obsolescence. Typically 20–30%/yr.</li>
+  <li><strong>Ordering/setup:</strong> Fixed cost per order (admin, receiving, inspection).</li>
+  <li><strong>Stockout:</strong> Lost sales, emergency procurement, customer dissatisfaction.</li>
+</ul>
+
+<h2>7.2 Inventory Control Models</h2>
+<h3>EOQ (Economic Order Quantity)</h3>
+<div class="formula">EOQ = √(2DS / H)</div>
+<ul>
+  <li>D = annual demand · S = ordering cost/order · H = holding cost/unit/year</li>
+  <li>At EOQ: ordering costs = holding costs. Trade-off is optimized.</li>
+  <li><strong>Criticism:</strong> Assumes constant demand and instant replenishment.</li>
+</ul>
+<h3>Reorder Point</h3>
+<div class="formula">ROP = Average demand during lead time + Safety stock</div>
+<h3>Control Systems</h3>
+<ul>
+  <li><strong>Continuous review (Q system):</strong> Monitor continuously; order fixed Q when inventory hits ROP. Variable timing, fixed quantity.</li>
+  <li><strong>Periodic review (P system):</strong> Review at fixed intervals; order up to target level. Variable quantity, fixed timing.</li>
+</ul>
+<h3>ABC Analysis</h3>
+<ul>
+  <li><strong>A:</strong> 20% of SKUs, ~80% of value. Tight control, frequent review.</li>
+  <li><strong>B:</strong> 30% of SKUs, ~15% of value. Moderate control.</li>
+  <li><strong>C:</strong> 50% of SKUs, ~5% of value. Minimal control.</li>
+</ul>
+
+<h2>7.3 Material Requirements Planning (MRP)</h2>
+<p>Calculates WHAT to order, HOW MUCH, and WHEN based on the production schedule and product structure.</p>
+<h3>Key Inputs</h3>
+<ul>
+  <li><strong>Master Production Schedule (MPS):</strong> What finished products to produce and when.</li>
+  <li><strong>Bill of Materials (BOM):</strong> Component tree — all parts and sub-assemblies per unit.</li>
+  <li><strong>Inventory records:</strong> Current stock levels.</li>
+</ul>
+<h3>MRP Logic</h3>
+<p>Gross requirements → subtract on-hand → net requirements → offset by lead time → planned order releases.</p>
+<div class="callout">Example: Need 100 units of Product A in Week 5. A requires 2 units of Part B. Lead time = 2 weeks. Stock of B = 50 units. → Net req = (100×2) − 50 = 150 units B. Order release = Week 3.</div>
+<ul>
+  <li><strong>MRP II:</strong> Extends to capacity planning, shop floor control, purchasing, finance.</li>
+  <li><strong>ERP:</strong> Integrates all business functions — SAP, Oracle. MRP II + HR + Finance + CRM etc.</li>
+</ul>
+</section>
+
+    </main><!-- #sg-content -->
+  </div><!-- #sg-layout -->
+</div><!-- panel-guide -->
+
+<!-- ══ FLASHCARD PANEL ══ -->
+<div class="tab-panel" id="panel-flashcards">
+  <div id="fc-wrap">
+    <div id="fc-controls">
+      <select id="fcFilter" onchange="fcFilter()">
+        <option value="all">All Topics (50 cards)</option>
+        <option value="FM">💰 Financial Management</option>
+        <option value="MGT">🏢 Management</option>
+        <option value="FM1">FM1 — Money</option>
+        <option value="FM2">FM2 — Monetary Policy</option>
+        <option value="FM3">FM3 — Public Finances</option>
+        <option value="FM4">FM4 — Bretton Woods &amp; Crises</option>
+        <option value="FM5">FM5 — Financial Markets</option>
+        <option value="FM6">FM6 — CAPM &amp; Factor Models</option>
+        <option value="FM7">FM7 — Fundamental Analysis</option>
+        <option value="FM8">FM8 — Portfolio Management</option>
+        <option value="MGT1">MGT1 — Statistics</option>
+        <option value="MGT2">MGT2 — Management Theories</option>
+        <option value="MGT3">MGT3 — STP Strategy</option>
+        <option value="MGT4">MGT4 — Quality Management</option>
+        <option value="MGT5">MGT5 — Process Management</option>
+        <option value="MGT6">MGT6 — Demand Management</option>
+        <option value="MGT7">MGT7 — Inventory Management</option>
+      </select>
+      <button class="btn btn-secondary" onclick="fcShuffle()">🔀 Shuffle</button>
+      <button class="btn btn-secondary" onclick="fcReset()">↺ Restart</button>
+      <span style="font-size:.82rem;color:#555" id="fcProgress">1 / 50</span>
+    </div>
+    <div id="fcProgressWrap" style="padding:6px 24px 0;background:#f8f9fa;border-bottom:1px solid #dde">
+      <div class="pb-wrap"><div class="pb" id="fcPB" style="width:2%"></div></div>
+    </div>
+    <div class="fc-progress">
+      <div class="fc-stat"><div class="dot dot-g"></div><span id="fcKnown">0 known</span></div>
+      <div class="fc-stat"><div class="dot dot-r"></div><span id="fcLearning">0 learning</span></div>
+      <div class="fc-stat"><div class="dot dot-gray"></div><span id="fcRemain">50 remaining</span></div>
+    </div>
+
+    <div class="fc-stage">
+      <div class="card-scene" onclick="fcFlip()">
+        <div class="card" id="fcCard">
+          <div class="card-face card-front">
+            <div class="card-topic-label" id="fcTopicF"></div>
+            <div class="card-type-label">Question</div>
+            <div class="card-q" id="fcQ">Loading…</div>
+            <div class="card-hint">Click card or press <span class="kbd">Space</span> to flip</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-topic-label" id="fcTopicB"></div>
+            <div class="card-type-label">Answer</div>
+            <div class="card-a" id="fcA"></div>
+            <div class="card-hint">Rate yourself below</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-feedback" id="fcFeedback" style="display:none">
+      <button class="btn btn-green" onclick="fcKnown()">✓ Got it!</button>
+      <button class="btn btn-red" onclick="fcUnknown()">✗ Still learning</button>
+    </div>
+
+    <div class="fc-nav">
+      <button class="btn btn-secondary" onclick="fcPrev()">← Prev</button>
+      <button class="btn btn-primary" onclick="fcNext()">Next →</button>
+    </div>
+    <div class="fc-keys"><span class="kbd">Space</span> flip &nbsp;·&nbsp; <span class="kbd">→</span> next &nbsp;·&nbsp; <span class="kbd">←</span> prev &nbsp;·&nbsp; <span class="kbd">G</span> got it &nbsp;·&nbsp; <span class="kbd">R</span> reviewing (after flip)</div>
+
+    <div class="fc-finished" id="fcFinished">
+      <span class="big-score" id="fcScore">0%</span>
+      <h2>Deck Complete! 🎉</h2>
+      <p id="fcMsg"></p>
+      <button class="btn btn-primary" onclick="fcReset()" style="margin-right:10px">↺ Restart</button>
+      <button class="btn btn-red" onclick="fcReviewLearning()">Review Learning Cards</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.main-tab').forEach((t,i) => t.classList.toggle('active', (tab==='guide'&&i===0)||(tab==='flashcards'&&i===1)));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(tab==='guide'?'panel-guide':'panel-flashcards').classList.add('active');
+}
+
+// ════════════════════════════════════════════════════════
+// STUDY GUIDE
+// ════════════════════════════════════════════════════════
+function showSection(id) {
+  document.querySelectorAll('#sg-content section').forEach(s => s.style.display='none');
+  const sec = document.getElementById(id);
+  if(sec){ sec.style.display='block'; sec.scrollIntoView({behavior:'smooth',block:'start'}); }
+  document.querySelectorAll('.sg-nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.sg-nav-item').forEach(n => { if(n.getAttribute('onclick')===`showSection('${id}')`) n.classList.add('active'); });
+}
+
+// ════════════════════════════════════════════════════════
+// FLASHCARDS DATA
+// ════════════════════════════════════════════════════════
+const CARDS=[
+  {t:"FM1",tn:"FM1 — Money",q:"What are the three (or four) functions of money?",a:`<ul><li><strong>Medium of Exchange:</strong> Eliminates barter's double coincidence of wants.</li><li><strong>Unit of Account:</strong> Standard for pricing and comparing values.</li><li><strong>Store of Value:</strong> Holds purchasing power over time.</li><li><strong>(4th) Standard of Deferred Payment:</strong> Settle debts in the future.</li></ul>`},
+  {t:"FM1",tn:"FM1 — Money",q:"Explain the Fisher Equation (Quantity Theory). What does it imply about inflation?",a:`<strong>M × V = P × Q</strong> &nbsp;(Money × Velocity = Price × Output)<br>If V and Q are stable, ↑M → ↑P (inflation). More money chasing same goods = prices rise.<br><strong>Critique:</strong> V is NOT stable; Q can change short-run.`},
+  {t:"FM1",tn:"FM1 — Money",q:"What are Keynes' three motives for holding money?",a:`<ul><li><strong>Transaction:</strong> Pay for everyday purchases. Rises with income.</li><li><strong>Precautionary:</strong> Buffer for unexpected costs. Rises with income.</li><li><strong>Speculative:</strong> Hold cash instead of bonds when rates expected to rise. Negatively related to current interest rate.</li></ul>`},
+  {t:"FM1",tn:"FM1 — Money",q:"Exogenous vs endogenous money supply — what's the difference?",a:`<ul><li><strong>Exogenous:</strong> Central bank controls supply externally via money multiplier. CB is master.</li><li><strong>Endogenous:</strong> Banks CREATE money by making loans — demand-driven. CB sets the interest rate (price), not quantity. Confirmed by Bank of England (2014).</li></ul>`},
+  {t:"FM2",tn:"FM2 — Monetary Policy",q:"What are the four main goals of monetary policy?",a:`<ul><li><strong>Price stability:</strong> ~2% inflation. ECB's PRIMARY mandate.</li><li><strong>Exchange rate stability:</strong> Avoid harmful currency swings.</li><li><strong>Economic growth:</strong> Support employment & GDP (US Fed dual mandate).</li><li><strong>Bank sector liquidity:</strong> Lender of last resort.</li></ul>`},
+  {t:"FM2",tn:"FM2 — Monetary Policy",q:"Name the conventional monetary policy instruments.",a:`<ul><li><strong>Policy interest rate (repo rate):</strong> Main tool. ↑ rate → costlier borrowing → ↓ inflation.</li><li><strong>Open Market Operations:</strong> Buy bonds → inject money; sell → withdraw. Most used.</li><li><strong>Reserve requirements:</strong> Minimum deposits banks must hold.</li><li><strong>Standing facilities:</strong> Create interest rate corridor.</li></ul>`},
+  {t:"FM2",tn:"FM2 — Monetary Policy",q:"What are unconventional monetary policy instruments and when are they used?",a:`Used when rates hit the zero lower bound:<ul><li><strong>QE:</strong> Large-scale asset purchases to inject money & lower long-term rates.</li><li><strong>Forward Guidance:</strong> Signal future rate path to shape expectations today.</li><li><strong>Negative rates:</strong> Charge banks for holding excess reserves.</li><li><strong>TLTRO:</strong> Cheap loans to banks contingent on lending to real economy.</li></ul>`},
+  {t:"FM3",tn:"FM3 — Public Finances",q:"What are the main government revenues and expenditure types?",a:`<strong>Revenues:</strong> Taxes (income, VAT, corporate, excise), social contributions, non-tax (fees, dividends, EU grants).<br><strong>Expenditures:</strong> Social protection (largest), healthcare, education, defense, interest on debt.<br><strong>3 classifications:</strong> Economic (current/capital), Functional (COFOG), Accounting (by ministry).`},
+  {t:"FM3",tn:"FM3 — Public Finances",q:"What is budget deficit and what are the consequences of high public debt?",a:`<strong>Deficit</strong> = Expenditures − Revenues. Financed by bond issuance → accumulates to public debt.<br><ul><li><strong>Crowding out:</strong> Govt borrowing → ↑ rates → ↓ private investment.</li><li><strong>Interest burden:</strong> Debt service grows.</li><li><strong>Sovereign risk:</strong> Yields rise → debt crisis (e.g., Greece).</li><li><strong>Intergenerational inequity.</strong></li></ul>`},
+  {t:"FM3",tn:"FM3 — Public Finances",q:"What are the Stability and Growth Pact rules and the EDP?",a:`<ul><li><strong>Deficit ≤ 3% GDP · Debt ≤ 60% GDP</strong></li></ul><strong>EDP:</strong> EC assesses breach → recommends correction → fines up to 0.5% GDP if ignored.<br><strong>Fiscal Compact:</strong> Structural deficit ≤ 0.5% GDP in national law. SGP suspended COVID-19 (2020); reformed 2024.`},
+  {t:"FM4",tn:"FM4 — Bretton Woods & Crises",q:"What were the main characteristics of the Bretton Woods system?",a:`<ul><li>All currencies pegged to USD; USD convertible to gold at $35/oz.</li><li>IMF created for balance-of-payments support.</li><li>World Bank for reconstruction & development.</li><li>USD = global reserve currency ("exorbitant privilege").</li></ul>`},
+  {t:"FM4",tn:"FM4 — Bretton Woods & Crises",q:"Why was the gold-exchange system abandoned? What was the Triffin Dilemma?",a:`<strong>Triffin Dilemma:</strong> US must run deficits to supply global dollars BUT deficits erode gold convertibility confidence — a fatal contradiction.<br>→ US deficits (Vietnam, Great Society) + France demanding gold for dollars → <strong>Nixon Shock (1971):</strong> USD-gold convertibility suspended. → Floating rates by 1973.`},
+  {t:"FM4",tn:"FM4 — Bretton Woods & Crises",q:"Economic policy consequences of the 1970s oil crises?",a:`<ul><li><strong>1973:</strong> OPEC embargo (Yom Kippur War) → oil ×4. <strong>1979:</strong> Iranian Revolution → oil ~$35/barrel.</li><li><strong>Stagflation:</strong> High inflation + high unemployment. Defied Phillips Curve.</li><li>Rise of supply-side economics & monetarism (Friedman).</li><li><strong>Volcker Shock:</strong> Fed rates ~20% → broke inflation but caused recession.</li></ul>`},
+  {t:"FM4",tn:"FM4 — Bretton Woods & Crises",q:"Main causes and consequences of the 2007-2009 Global Financial Crisis?",a:`<strong>Causes:</strong> Subprime mortgages (NINJA loans) · MBS/CDO securitization · Rating agency failures · Excessive leverage · Shadow banking · Housing bubble burst.<br><strong>Consequences:</strong> Lehman collapse · Credit crunch · Global recession · Bank bailouts (TARP) · QE programs · Dodd-Frank & Basel III reforms.`},
+  {t:"FM5",tn:"FM5 — Financial Markets",q:"Describe the financial intermediary system: players and markets.",a:`<strong>Players:</strong> Commercial banks, investment banks, insurance cos., pension funds, mutual funds, central bank.<br><strong>Markets:</strong> Money market (<1yr, T-bills, EURIBOR) · Capital market (stocks, bonds) · Primary (new issues) · Secondary (trading) · OTC (bonds, derivatives, forex).`},
+  {t:"FM5",tn:"FM5 — Financial Markets",q:"What is an IPO and what are its main steps?",a:`IPO = company first sells shares publicly to raise capital.<ol style="padding-left:16px"><li>Hire underwriting investment bank</li><li>Due diligence + prospectus</li><li>Roadshow to institutional investors</li><li>Book-building → set offering price</li><li>Shares listed, trading begins</li></ol>`},
+  {t:"FM5",tn:"FM5 — Financial Markets",q:"What are the main security types and share types?",a:`<ul><li><strong>Equities:</strong> Ownership stakes, dividends + gains, higher risk.</li><li><strong>Bonds:</strong> Debt — coupon + principal, lower risk.</li><li><strong>Derivatives:</strong> Value from underlying asset.</li><li><strong>Common shares:</strong> Voting rights, last in liquidation.</li><li><strong>Preferred shares:</strong> Priority fixed dividends, no voting. Hybrid.</li></ul>Key indices: S&P 500, DJIA, NASDAQ, FTSE 100, DAX.`},
+  {t:"FM5",tn:"FM5 — Financial Markets",q:"Explain the main order types and key stock market concepts.",a:`<ul><li><strong>Market order:</strong> Immediate, best price.</li><li><strong>Limit order:</strong> Only at specified price. Guarantees price, not execution.</li><li><strong>Stop-loss:</strong> Sell when price hits trigger level.</li><li><strong>Short selling:</strong> Borrow & sell, buy back cheaper. Unlimited loss risk.</li><li><strong>Margin trading:</strong> Borrow to amplify positions.</li><li><strong>Market cap:</strong> Price × Shares Outstanding.</li></ul>`},
+  {t:"FM5",tn:"FM5 — Financial Markets",q:"Name and describe the main stock market frauds.",a:`<ul><li><strong>Pump & Dump:</strong> Inflate with false claims, sell at peak.</li><li><strong>Ponzi Scheme:</strong> Pay old investors with new money. Madoff = $65bn.</li><li><strong>Insider Trading:</strong> Trade on non-public info. Illegal.</li><li><strong>Front-running:</strong> Broker trades own account before large client orders.</li><li><strong>Wash Trading:</strong> Fake buy/sell to manufacture volume.</li></ul>`},
+  {t:"FM6",tn:"FM6 — CAPM & Factor Models",q:"What is the difference between systematic and unsystematic risk?",a:`<ul><li><strong>Systematic (market) risk:</strong> Affects entire market. CANNOT diversify away. Measured by beta (β).</li><li><strong>Unsystematic (idiosyncratic) risk:</strong> Company-specific. CAN diversify away.</li></ul><strong>Total Risk = Systematic + Unsystematic.</strong> Std dev measures total risk; beta measures only systematic risk.`},
+  {t:"FM6",tn:"FM6 — CAPM & Factor Models",q:"Explain the Efficient Market Hypothesis (EMH) and its three forms.",a:`Prices reflect all available info → can't consistently beat the market.<ul><li><strong>Weak:</strong> Reflects past prices. Technical analysis can't generate excess returns.</li><li><strong>Semi-strong:</strong> Reflects all public info. Fundamental analysis can't generate excess returns.</li><li><strong>Strong:</strong> Reflects all info including private. Even insiders can't beat the market.</li></ul>Evidence: most active managers underperform after fees.`},
+  {t:"FM6",tn:"FM6 — CAPM & Factor Models",q:"What is the CAPM formula and what does beta measure?",a:`<strong>E(Rᵢ) = Rƒ + βᵢ × (E(Rₘ) − Rƒ)</strong><br>Rƒ = risk-free rate · β = systematic risk · E(Rₘ)−Rƒ = market risk premium<br><ul><li>β=1: moves with market · β>1: more volatile · β<1: defensive</li></ul>Assumptions: rational investors, no taxes/costs, unlimited Rƒ borrowing, homogeneous expectations.<br>Criticism: β alone doesn't fully explain returns empirically.`},
+  {t:"FM6",tn:"FM6 — CAPM & Factor Models",q:"Describe the Fama-French 3-factor and 5-factor models.",a:`<strong>3-Factor:</strong> E(R) = Rƒ + β₁(Rₘ−Rƒ) + β₂·SMB + β₃·HML<ul><li><strong>SMB:</strong> Small-cap outperforms large-cap.</li><li><strong>HML:</strong> Value stocks (high book/market) outperform growth.</li></ul><strong>5-Factor adds:</strong><ul><li><strong>RMW:</strong> Profitability factor.</li><li><strong>CMA:</strong> Investment factor.</li></ul><strong>Carhart 4-factor</strong> adds Momentum (WML) to the 3-factor model.`},
+  {t:"FM7",tn:"FM7 — Fundamental Analysis",q:"What is sector rotation? Which sectors outperform when?",a:`<ul><li><strong>Recovery:</strong> Financials, consumer discretionary, technology.</li><li><strong>Expansion:</strong> Industrials, materials, energy.</li><li><strong>Peak:</strong> Energy, materials, utilities.</li><li><strong>Recession:</strong> Defensives — healthcare, consumer staples, utilities.</li></ul>Investors rotate portfolios ahead of cycle turns based on macro signals.`},
+  {t:"FM7",tn:"FM7 — Fundamental Analysis",q:"Explain the Gordon Growth Model (DDM) and its limitations.",a:`<strong>P₀ = D₁ / (r − g)</strong><br>D₁ = next dividend · r = required return · g = constant dividend growth rate.<br>Values stock as PV of all future dividends.<br><strong>Limitations:</strong> Requires g < r · Very sensitive to assumptions · Only works for stable dividend-paying companies.`},
+  {t:"FM7",tn:"FM7 — Fundamental Analysis",q:"What is the DuPont formula and how does it diagnose ROE?",a:`<strong>ROE = Net Margin × Asset Turnover × Equity Multiplier</strong><ul><li>Net Margin = profit per € of revenue (profitability)</li><li>Asset Turnover = revenue per € of assets (efficiency)</li><li>Equity Multiplier = financial leverage (amplifies ROE but also risk)</li></ul>Diagnoses WHY ROE changed: better margins? Efficiency? Or just more leverage?`},
+  {t:"FM7",tn:"FM7 — Fundamental Analysis",q:"What is EVA and what are the main financial ratio categories?",a:`<strong>EVA = NOPAT − (WACC × Invested Capital)</strong>. Positive = value above cost of capital being created.<br><strong>Ratios:</strong> Liquidity (current, quick) · Profitability (ROE, ROA, margins) · Leverage (D/E, interest coverage) · Efficiency (asset & inventory turnover) · CAPE, DuPont system.`},
+  {t:"FM7",tn:"FM7 — Fundamental Analysis",q:"What is CAPE and why is it better than regular P/E?",a:`<strong>CAPE = Price / 10-year avg inflation-adjusted earnings</strong> (Shiller P/E).<br>Regular P/E is volatile (earnings fluctuate with business cycle). CAPE uses 10 years of earnings to smooth cycles → more stable valuation signal.<br>High CAPE historically predicts lower future long-run returns.<br><strong>P/E problems:</strong> Can go negative, accounting-dependent, ignores growth rate.`},
+  {t:"FM8",tn:"FM8 — Portfolio Management",q:"Sharpe Ratio, Treynor Ratio, Jensen's Alpha — define each and when to use.",a:`<ul><li><strong>Sharpe = (Rₚ−Rƒ)/σₚ</strong> — per unit of TOTAL risk. Use for standalone portfolios.</li><li><strong>Treynor = (Rₚ−Rƒ)/β</strong> — per unit of SYSTEMATIC risk. Use when portfolio is part of a larger diversified pool.</li><li><strong>Jensen's α = Rₚ − CAPM expected</strong> — excess return above CAPM. α>0 = manager added value.</li><li><strong>IR = (Rₚ−Rb)/TE</strong> — active return per active risk. IR>0.5 = good.</li></ul>`},
+  {t:"FM8",tn:"FM8 — Portfolio Management",q:"What is the Margin of Safety and the Kelly Criterion?",a:`<strong>Margin of Safety:</strong> Buy only when price is significantly below intrinsic value. Protects against estimation errors. (Graham/Buffett)<br><strong>Kelly: f* = (bp−q)/b</strong><br>f* = optimal fraction · b = net odds · p = win prob · q = 1−p. Over-betting leads to ruin. Practitioners often use "half-Kelly."`},
+  {t:"FM8",tn:"FM8 — Portfolio Management",q:"What does an IPS (Investment Policy Statement) contain?",a:`Defines HOW a portfolio should be managed:<ul><li>Return objective (absolute or benchmark-relative)</li><li>Risk tolerance (max volatility/drawdown)</li><li>Liquidity needs</li><li>Time horizon</li><li>Legal/regulatory constraints</li><li>Tax considerations</li><li>Unique circumstances (ESG, concentrated positions)</li></ul>`},
+  {t:"FM8",tn:"FM8 — Portfolio Management",q:"What is tracking error and how does active differ from passive management?",a:`<strong>Tracking Error = σ(Rₚ − Rb)</strong> — deviation from benchmark. High TE = active; near-zero TE = passive.<br><strong>Active:</strong> Aims to beat benchmark. Higher fees. Most active managers underperform after fees.<br><strong>Passive:</strong> Track an index (ETF). Very low cost (<0.10%). Returns ≈ market returns.`},
+  {t:"MGT1",tn:"MGT1 — Statistics",q:"Key measures of central tendency and dispersion in descriptive statistics?",a:`<strong>Central tendency:</strong> Mean (sensitive to outliers) · Median (robust) · Mode.<br><strong>Dispersion:</strong> Variance · Standard deviation (√variance) · Range (max−min) · IQR = Q3−Q1 (robust, middle 50%).<br><strong>Shape:</strong> Skewness (symmetry) · Kurtosis (peakedness / fat tails).`},
+  {t:"MGT1",tn:"MGT1 — Statistics",q:"Explain Type I and Type II errors in hypothesis testing.",a:`<ul><li><strong>Type I Error (α, false positive):</strong> Reject H₀ when it's actually TRUE. "False alarm." Controlled by significance level.</li><li><strong>Type II Error (β, false negative):</strong> Fail to reject H₀ when it's actually FALSE. "Missed detection."</li><li><strong>Power = 1 − β:</strong> Correctly detects a true effect. ↑ with larger sample size.</li></ul>Reducing α (lower false alarms) typically increases β (more missed detections).`},
+  {t:"MGT1",tn:"MGT1 — Statistics",q:"What are the OLS assumptions for valid regression (BLUE)?",a:`For OLS to be BLUE (Best Linear Unbiased Estimator):<ul><li>Linearity · Independence (no autocorrelation) · Homoscedasticity (constant error variance) · Normality of errors · No perfect multicollinearity</li></ul>Key outputs: R² (variation explained) · F-test (overall significance) · t-tests on each β (individual significance).`},
+  {t:"MGT1",tn:"MGT1 — Statistics",q:"What does a 95% confidence interval actually mean?",a:`CI = x̄ ± z(α/2)×(σ/√n)<br><strong>"95% confidence"</strong> = if you repeated sampling 100 times, 95 of those intervals would contain the true parameter.<br><em>It does NOT mean there's a 95% chance the true value is in THIS specific interval.</em><br>Larger sample → narrower (more precise) CI.`},
+  {t:"MGT2",tn:"MGT2 — Management Theories",q:"Describe Handy's four organizational culture types.",a:`<ul><li><strong>Power (Zeus):</strong> Centralized, fast, informal. Entrepreneurial firms.</li><li><strong>Role (Apollo):</strong> Rules, procedures, defined roles. Government, banks.</li><li><strong>Task (Athena):</strong> Job-focused, project teams, flexible. Consulting, R&D.</li><li><strong>Person (Dionysus):</strong> Individuals central. Law firms, academia.</li></ul>`},
+  {t:"MGT2",tn:"MGT2 — Management Theories",q:"Describe Quinn's CVF culture types.",a:`Two axes: Internal/External × Flexibility/Control:<ul><li><strong>Clan:</strong> Internal+Flexible. Family-like, collaborative.</li><li><strong>Adhocracy:</strong> External+Flexible. Innovative, entrepreneurial.</li><li><strong>Market:</strong> External+Control. Results-driven, competitive.</li><li><strong>Hierarchy:</strong> Internal+Control. Formal, rules-based.</li></ul>Fit: Bureaucratic→Hierarchy · Matrix→Adhocracy · Flat→Clan.`},
+  {t:"MGT2",tn:"MGT2 — Management Theories",q:"Compare Maslow and Herzberg's motivation theories.",a:`<strong>Maslow (hierarchy):</strong> Physiological→Safety→Social→Esteem→Self-actualization. Lower needs first; satisfied needs stop motivating.<br><strong>Herzberg (two-factor):</strong><ul><li><strong>Hygiene:</strong> Salary, conditions, security. Prevent dissatisfaction — don't motivate.</li><li><strong>Motivators:</strong> Achievement, recognition, growth. Create motivation.</li></ul>Key: removing dissatisfaction ≠ creating motivation. Both must be addressed separately.`},
+  {t:"MGT2",tn:"MGT2 — Management Theories",q:"Explain Vroom's Expectancy Theory.",a:`<strong>Motivation = Expectancy × Instrumentality × Valence</strong><ul><li><strong>Expectancy (E→P):</strong> "Will effort lead to performance?" (Provide training)</li><li><strong>Instrumentality (P→O):</strong> "Will performance lead to reward?" (Clear reward system)</li><li><strong>Valence (V):</strong> "Do I actually value that reward?" (Personalized rewards)</li></ul>All three must be high for motivation to occur.`},
+  {t:"MGT2",tn:"MGT2 — Management Theories",q:"Explain Adams' Equity Theory and Locke's Goal-Setting Theory.",a:`<strong>Adams:</strong> People compare Input/Output ratio to others'. Inequity → act to restore balance (reduce effort, demand raise, quit).<br><br><strong>Locke:</strong> Specific, challenging goals → higher performance. SMART goals: Specific · Measurable · Achievable · Relevant · Time-bound. Feedback is essential alongside goals.`},
+  {t:"MGT2",tn:"MGT2 — Management Theories",q:"Describe Hersey-Blanchard Situational Leadership — match styles to follower levels.",a:`<ul><li><strong>S1 Telling (D1 — low competence, high commitment):</strong> High task, low relationship.</li><li><strong>S2 Selling/Coaching (D2 — some competence, low commitment):</strong> High task AND high relationship.</li><li><strong>S3 Participating (D3 — high competence, variable commitment):</strong> Low task, high relationship.</li><li><strong>S4 Delegating (D4 — high competence, high commitment):</strong> Low task, low relationship.</li></ul>`},
+  {t:"MGT2",tn:"MGT2 — Management Theories",q:"Describe the Blake-Mouton Managerial Grid's 5 key styles.",a:`9×9 grid: Concern for Production (x) × Concern for People (y).<ul><li><strong>(1,1) Impoverished:</strong> Low effort both. Poor leadership.</li><li><strong>(9,1) Authority-Compliance:</strong> Max task, min people. Burnout risk.</li><li><strong>(1,9) Country Club:</strong> Max people, min task. Pleasant but unproductive.</li><li><strong>(5,5) Middle-of-the-road:</strong> Compromise. Mediocre.</li><li><strong>(9,9) Team Management:</strong> High both. IDEAL.</li></ul>`},
+  {t:"MGT2",tn:"MGT2 — Management Theories",q:"Skinner's Reinforcement Theory — four behavior modification tools?",a:`<ul><li><strong>Positive reinforcement:</strong> Reward desired behavior → it repeats.</li><li><strong>Negative reinforcement:</strong> Remove unpleasant condition when desired behavior occurs.</li><li><strong>Punishment:</strong> Negative consequence for undesired behavior.</li><li><strong>Extinction:</strong> Ignore undesired behavior → it fades.</li></ul>Variable-ratio schedules (unpredictable rewards) are MOST powerful for sustaining behavior.`},
+  {t:"MGT3",tn:"MGT3 — STP Strategy",q:"What are the four main segmentation criteria?",a:`<ul><li><strong>Geographic:</strong> Country, region, city, climate.</li><li><strong>Demographic:</strong> Age, gender, income, education. Most commonly used.</li><li><strong>Psychographic:</strong> Personality, values, lifestyle. (REI targets outdoor enthusiasts)</li><li><strong>Behavioral:</strong> Usage rate, loyalty, benefits sought. (Airlines: business vs. leisure)</li></ul>Effective segments: Measurable, Accessible, Substantial, Differentiable, Actionable.`},
+  {t:"MGT3",tn:"MGT3 — STP Strategy",q:"Describe the five positioning strategies with examples.",a:`<ol style="padding-left:16px"><li><strong>Attribute:</strong> BMW — "Ultimate Driving Machine"</li><li><strong>Benefit:</strong> Colgate — "Cavity protection"</li><li><strong>Use/Application:</strong> Red Bull — for energy-demanding activities</li><li><strong>User:</strong> Dove — "For real women"</li><li><strong>Competitor:</strong> Avis — "We're #2, we try harder"; 7-Up — "The Un-Cola"</li></ol>`},
+  {t:"MGT3",tn:"MGT3 — STP Strategy",q:"What is a perceptual map and how do you use it?",a:`2D diagram plotting brands on two key attributes as perceived by consumers.<br><ol style="padding-left:16px"><li>Select two differentiating attributes (e.g., price vs quality)</li><li>Survey consumers on each brand</li><li>Plot brands</li><li>Find clusters, gaps, white spaces (opportunities)</li></ol><strong>Example:</strong> Cars — sporty/conservative × practical/luxury. Ferrari = sporty+luxury; Dacia = conservative+practical.`},
+  {t:"MGT4",tn:"MGT4 — Quality Management",q:"Key features of the ISO 9000 family of standards?",a:`<ul><li><strong>9000:</strong> Vocabulary. <strong>9001:</strong> Requirements (certification standard). <strong>9004:</strong> Excellence guidelines. <strong>19011:</strong> Auditing.</li></ul>7 Principles: Customer focus · Leadership · People engagement · Process approach · Improvement (PDCA) · Evidence-based decisions · Relationship management.<br><strong>PDCA:</strong> Plan → Do → Check → Act → repeat.`},
+  {t:"MGT4",tn:"MGT4 — Quality Management",q:"What is Six Sigma? Describe the DMAIC process.",a:`Target: ≤3.4 defects per million opportunities (6σ from mean).<br><strong>DMAIC:</strong><ul><li><strong>Define:</strong> Problem, CTQ requirements, scope.</li><li><strong>Measure:</strong> Baseline performance.</li><li><strong>Analyze:</strong> Root causes.</li><li><strong>Improve:</strong> Implement solutions.</li><li><strong>Control:</strong> Sustain gains, standardize.</li></ul>Belts: Green → Black → Master Black Belt.`},
+  {t:"MGT4",tn:"MGT4 — Quality Management",q:"What is Lean Six Sigma and the EFQM model?",a:`<strong>Lean Six Sigma:</strong> Lean (eliminate waste — TIMWOODS) + Six Sigma (reduce variation). Lean = speed; Six Sigma = quality.<br><strong>EFQM (self-evaluation):</strong><ul><li><strong>Enablers:</strong> Leadership, People, Strategy, Partnerships, Processes (HOW)</li><li><strong>Results:</strong> People, Customer, Society, Business (WHAT)</li></ul>Self-assess → gaps → prioritize → implement → reassess.`},
+  {t:"MGT5",tn:"MGT5 — Process Management",q:"Compare flowchart, swim lane, SIPOC, and VSM.",a:`<ul><li><strong>Flowchart:</strong> Step-by-step. ✓ Simple. ✗ No who.</li><li><strong>Swim Lane:</strong> Lanes per dept/person. ✓ Shows responsibility & handoffs. ✗ Unwieldy.</li><li><strong>SIPOC:</strong> High-level overview. ✓ Clarifies scope. ✗ Too high-level.</li><li><strong>VSM:</strong> Lean tool — maps flow + info + metrics, identifies waste. ✓ Comprehensive. ✗ Time-consuming.</li></ul>`},
+  {t:"MGT5",tn:"MGT5 — Process Management",q:"Describe FMEA and 5 Whys as failure analysis methods.",a:`<strong>FMEA (proactive):</strong> Identify failures BEFORE they happen. RPN = Severity × Occurrence × Detection. Address highest RPNs.<br>✓ Prevents failures. ✗ Time-consuming.<br><strong>5 Whys (reactive):</strong> Ask "Why?" 5 times to reach root cause.<br>✓ Fast, simple. ✗ Different people reach different root causes; not rigorous for complex systems.`},
+  {t:"MGT5",tn:"MGT5 — Process Management",q:"Compare PDCA, DMAIC, Kaizen, and BPR.",a:`<ul><li><strong>Kaizen:</strong> Incremental, continuous, bottom-up. ✗ No radical change.</li><li><strong>PDCA:</strong> Simple iterative (Plan-Do-Check-Act). Universal.</li><li><strong>DMAIC:</strong> Statistical, rigorous, significant problems. ✗ Complex, needs trained Belts.</li><li><strong>BPR:</strong> Radical redesign from scratch. ✗ High failure rate, disruptive.</li></ul>`},
+  {t:"MGT6",tn:"MGT6 — Demand Management",q:"Main demand forecasting methods: qualitative vs quantitative?",a:`<strong>Qualitative:</strong> Expert judgment · Delphi method (anonymous iterative surveys) · Market research.<br><strong>Quantitative:</strong> Naive · Moving Average · Exponential Smoothing F(t)=α·D+(1-α)·F · Holt's (trend) · Holt-Winters (trend+seasonality) · Regression · ARIMA.`},
+  {t:"MGT6",tn:"MGT6 — Demand Management",q:"What are MAD, MSE, MAPE? What are the consequences of forecast errors?",a:`<ul><li><strong>MAD:</strong> avg |error|. Easy to interpret.</li><li><strong>MSE:</strong> avg error². Penalizes large errors more.</li><li><strong>MAPE:</strong> avg |error/actual|×100%. Cross-product comparison.</li><li><strong>Bias:</strong> Systematic over/under-forecasting.</li></ul><strong>Over-forecast:</strong> Excess inventory (cost, obsolescence). <strong>Under-forecast:</strong> Stockouts (lost sales, emergency orders). Bullwhip effect upstream.`},
+  {t:"MGT6",tn:"MGT6 — Demand Management",q:"What are the capacity modification options?",a:`<ul><li><strong>Chase strategy:</strong> Vary capacity with demand (hire/fire, temp workers). Flexible but hurts morale.</li><li><strong>Level strategy:</strong> Constant capacity; inventory absorbs fluctuations.</li><li><strong>Increase capacity:</strong> Overtime, subcontracting, new equipment, facilities.</li><li><strong>Demand management:</strong> Yield pricing (airlines/hotels), promotions in slow periods, reservations.</li></ul>Utilization = Actual/Design capacity × 100%. 100% is NOT optimal — no buffer.`},
+  {t:"MGT7",tn:"MGT7 — Inventory Management",q:"Types of inventory, why held, and the main cost categories?",a:`<strong>Types:</strong> Raw materials · WIP · Finished goods · MRO supplies.<br><strong>Why held:</strong> Cycle stock · Safety stock (uncertainty buffer) · Anticipation (seasonal) · Pipeline (in transit).<br><strong>Costs:</strong> Holding/carrying (~20-30%/yr) · Ordering/setup (fixed per order) · Stockout (lost sales, emergency procurement).`},
+  {t:"MGT7",tn:"MGT7 — Inventory Management",q:"What is the EOQ formula and what does it optimize?",a:`<strong>EOQ = √(2DS/H)</strong><br>D = annual demand · S = ordering cost/order · H = holding cost/unit/year.<br>Minimizes total (holding + ordering) cost. At EOQ, holding cost = ordering cost.<br><strong>Criticism:</strong> Assumes constant demand & instant replenishment.<br><strong>ROP = Avg demand during lead time + Safety stock.</strong>`},
+  {t:"MGT7",tn:"MGT7 — Inventory Management",q:"What is MRP and how does it work? What are its inputs?",a:`MRP = Material Requirements Planning. Calculates WHAT to order, HOW MUCH, WHEN.<br><strong>Inputs:</strong> Master Production Schedule (MPS) · Bill of Materials (BOM) · Inventory records.<br><strong>Logic:</strong> Gross req → subtract stock → net req → offset by lead time → planned order releases.<br>MRP II adds capacity planning. ERP integrates all functions (SAP, Oracle).`},
+];
+
+// ════════════════════════════════════════════════════════
+// FLASHCARD LOGIC
+// ════════════════════════════════════════════════════════
+let deck=[...CARDS],idx=0,flipped=false,known=new Set(),learning=new Set();
+
+function fcFilter(){
+  const v=document.getElementById('fcFilter').value;
+  if(v==='all') deck=[...CARDS];
+  else if(v==='FM') deck=CARDS.filter(c=>c.t.startsWith('FM'));
+  else if(v==='MGT') deck=CARDS.filter(c=>c.t.startsWith('MGT'));
+  else deck=CARDS.filter(c=>c.t===v);
+  known.clear();learning.clear();idx=0;fcShow();
+}
+function fcShuffle(){
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+  idx=0;fcShow();
+}
+function fcReset(){
+  known.clear();learning.clear();idx=0;
+  document.getElementById('fcFinished').style.display='none';
+  document.querySelector('.fc-stage').style.display='flex';
+  document.querySelector('.fc-nav').style.display='flex';
+  document.getElementById('fcFeedback').style.display='none';
+  fcShow();
+}
+function fcReviewLearning(){
+  deck=CARDS.filter(c=>learning.has(c.q));
+  known.clear();learning.clear();idx=0;
+  document.getElementById('fcFinished').style.display='none';
+  document.querySelector('.fc-stage').style.display='flex';
+  document.querySelector('.fc-nav').style.display='flex';
+  fcShow();fcUpdateUI();
+}
+function fcShow(){
+  if(!deck.length)return;
+  const c=deck[idx];
+  document.getElementById('fcTopicF').textContent=c.tn;
+  document.getElementById('fcTopicB').textContent=c.tn;
+  document.getElementById('fcQ').textContent=c.q;
+  document.getElementById('fcA').innerHTML=c.a;
+  flipped=false;
+  document.getElementById('fcCard').classList.remove('flipped');
+  document.getElementById('fcFeedback').style.display='none';
+  fcUpdateUI();
+}
+function fcFlip(){
+  flipped=!flipped;
+  document.getElementById('fcCard').classList.toggle('flipped',flipped);
+  document.getElementById('fcFeedback').style.display=flipped?'flex':'none';
+}
+function fcKnown(){known.add(deck[idx].q);learning.delete(deck[idx].q);fcAdvance();}
+function fcUnknown(){learning.add(deck[idx].q);known.delete(deck[idx].q);fcAdvance();}
+function fcAdvance(){if(idx<deck.length-1){idx++;fcShow();}else{fcFinish();}}
+function fcNext(){if(idx<deck.length-1){idx++;fcShow();}}
+function fcPrev(){if(idx>0){idx--;fcShow();}}
+function fcUpdateUI(){
+  const total=deck.length;
+  document.getElementById('fcProgress').textContent=`${idx+1} / ${total}`;
+  document.getElementById('fcPB').style.width=(total?((idx+1)/total*100):0)+'%';
+  document.getElementById('fcKnown').textContent=`${known.size} known`;
+  document.getElementById('fcLearning').textContent=`${learning.size} learning`;
+  document.getElementById('fcRemain').textContent=`${total-idx-1} remaining`;
+}
+function fcFinish(){
+  document.querySelector('.fc-stage').style.display='none';
+  document.querySelector('.fc-nav').style.display='none';
+  document.getElementById('fcFeedback').style.display='none';
+  const total=deck.length,score=total?Math.round(known.size/total*100):0;
+  document.getElementById('fcScore').textContent=score+'%';
+  document.getElementById('fcMsg').textContent=`You knew ${known.size} of ${total} cards.${learning.size>0?' '+learning.size+' cards to review.':' Perfect score! 🏆'}`;
+  document.getElementById('fcFinished').style.display='block';
+}
+
+// keyboard
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('panel-flashcards').classList.contains('active')){
+    if(e.key===' '){e.preventDefault();fcFlip();}
+    else if(e.key==='ArrowRight'||e.key==='l') fcNext();
+    else if(e.key==='ArrowLeft'||e.key==='h') fcPrev();
+    else if(e.key==='g'&&flipped) fcKnown();
+    else if(e.key==='r'&&flipped) fcUnknown();
+  }
+});
+
+// init
+fcShow();
+</script>
+</body>
+</html>
