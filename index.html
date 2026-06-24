@@ -384,23 +384,6 @@ kbd{
 .reel-tap.hidden{opacity:0;pointer-events:none}
 @keyframes tapBounce{0%,100%{transform:translateY(0)}55%{transform:translateY(5px)}}
 
-/* side action buttons */
-.reel-side{
-  position:absolute;right:14px;bottom:36%;
-  display:flex;flex-direction:column;gap:18px;align-items:center;z-index:10;
-}
-.reel-btn{
-  width:46px;height:46px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
-  background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);
-  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
-  transition:all .2s;cursor:pointer;
-}
-.reel-btn:hover{background:rgba(255,255,255,.28);transform:scale(1.08)}
-.reel-btn.known{background:rgba(52,211,153,.35);border-color:rgba(52,211,153,.6);color:#34d399}
-.reel-btn.saved{background:rgba(108,142,255,.35);border-color:rgba(108,142,255,.6);color:#6c8eff}
-.reel-btn svg{width:17px;height:17px}
-.reel-btn span{font-size:.56rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
 
 /* card number */
 .reel-idx{
@@ -442,42 +425,9 @@ kbd{
   color:rgba(255,255,255,.45);
 }
 
-/* music controls */
-#music-ctrl{
-  position:absolute;bottom:14px;left:14px;z-index:25;
-  display:flex;align-items:center;gap:8px;
-}
-#music-btn{
-  width:42px;height:42px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);
-  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
-  cursor:pointer;transition:all .2s;font-size:1.1rem;
-}
-#music-btn:hover{background:rgba(255,255,255,.25)}
-#music-btn.on{
-  background:rgba(108,142,255,.4);border-color:rgba(108,142,255,.7);color:#fff;
-  animation:musicPulse 2.2s ease infinite;
-}
-@keyframes musicPulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(108,142,255,.5)}
-  50%{box-shadow:0 0 0 9px rgba(108,142,255,0)}
-}
-#music-vol-wrap{
-  display:none;align-items:center;gap:6px;
-  background:rgba(0,0,0,.45);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.15);border-radius:20px;
-  padding:5px 12px;
-}
-#music-vol-wrap.show{display:flex}
-#music-vol{width:80px;accent-color:#6c8eff;cursor:pointer}
-#music-vol-wrap span{font-size:.65rem;color:rgba(255,255,255,.5);white-space:nowrap}
-
 @media(max-width:768px){
   .reel{padding:60px 14px 24px}
-  .reel-side{right:10px}
   #reels-hint{display:none}
-  #music-vol{width:60px}
 }
 </style>
 </head>
@@ -1150,16 +1100,7 @@ kbd{
   <div id="reels-viewport">
     <div id="reels-feed"></div>
   </div>
-  <div id="music-ctrl">
-    <button id="music-btn" onclick="musicToggle()" title="Focus music (M)">🎵</button>
-    <div id="music-vol-wrap">
-      <span>🔈</span>
-      <input type="range" id="music-vol" min="0" max="1" step="0.05" value="0.45"
-             oninput="Music.setVol(this.value)">
-      <span>🔊</span>
-    </div>
-  </div>
-  <div id="reels-hint"><kbd>Space</kbd> reveal &nbsp;·&nbsp; <kbd>↑↓</kbd> scroll &nbsp;·&nbsp; <kbd>G</kbd> got it &nbsp;·&nbsp; <kbd>S</kbd> save &nbsp;·&nbsp; <kbd>M</kbd> music</div>
+  <div id="reels-hint"><kbd>Space</kbd> reveal &nbsp;·&nbsp; <kbd>↑↓</kbd> scroll</div>
 </div>
 
 <script>
@@ -1179,6 +1120,7 @@ function switchTab(tab){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   const map={guide:'panel-guide',flash:'panel-flash',reels:'panel-reels'};
   document.getElementById(map[tab]).classList.add('active');
+  document.getElementById('hamburger').style.display = tab==='guide' ? '' : 'none';
   if(tab==='reels') initReels();
 }
 
@@ -1356,9 +1298,6 @@ document.addEventListener('keydown',e=>{
     if(e.key===' '){e.preventDefault();reelRevealCurrent();}
     else if(e.key==='ArrowDown') vp.scrollBy({top:h,behavior:'smooth'});
     else if(e.key==='ArrowUp') vp.scrollBy({top:-h,behavior:'smooth'});
-    else if(e.key==='g') reelMarkCurrentKnown();
-    else if(e.key==='s') reelMarkCurrentSaved();
-    else if(e.key==='m') musicToggle();
   }
 });
 fcShow();
@@ -1378,7 +1317,6 @@ const GRADIENTS=[
   'linear-gradient(145deg,#042f2e,#0f766e,#14b8a6)',
   'linear-gradient(145deg,#1e0a2e,#86198f,#a21caf)',
 ];
-let reelsKnown=new Set(),reelsSaved=new Set();
 let reelsBatchN=0,reelsInited=false,reelsFilter_val='all';
 
 function reelsShuffle(a){
@@ -1398,21 +1336,8 @@ function buildReelCard(card,absIdx){
   el.className='reel';
   el.style.background=GRADIENTS[absIdx%GRADIENTS.length];
   el.dataset.q=card.q;
-  const isKnown=reelsKnown.has(card.q),isSaved=reelsSaved.has(card.q);
   el.innerHTML=`
 <div class="reel-idx">#${absIdx+1}</div>
-<div class="reel-side">
-  <button class="reel-btn${isKnown?' known':''}" data-action="known" title="Got it (G)">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-    <span>got it</span>
-  </button>
-  <button class="reel-btn${isSaved?' saved':''}" data-action="save" title="Save (S)">
-    <svg viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}" stroke="currentColor" stroke-width="2">
-      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-    </svg>
-    <span>save</span>
-  </button>
-</div>
 <div class="reel-inner">
   <div class="reel-topic">${card.tn}</div>
   <div class="reel-q">${card.q}</div>
@@ -1426,16 +1351,7 @@ function buildReelCard(card,absIdx){
   </div>
 </div>
 <div class="reel-bar"><div class="reel-bar-fill" style="width:0%"></div></div>`;
-  el.addEventListener('click',ev=>{
-    if(ev.target.closest('.reel-btn')) return;
-    reelReveal(el);
-  });
-  el.querySelector('[data-action="known"]').addEventListener('click',ev=>{
-    ev.stopPropagation(); reelToggleKnown(card.q);
-  });
-  el.querySelector('[data-action="save"]').addEventListener('click',ev=>{
-    ev.stopPropagation(); reelToggleSave(card.q);
-  });
+  el.addEventListener('click', ()=>reelReveal(el));
   return el;
 }
 
@@ -1444,30 +1360,11 @@ function reelReveal(el){
   el.querySelector('.reel-a').classList.add('shown');
   el.querySelector('.reel-tap').classList.add('hidden');
 }
-function reelCurrentEl(){
+function reelRevealCurrent(){
   const vp=document.getElementById('reels-viewport');
   const idx=Math.round(vp.scrollTop/vp.clientHeight);
-  return vp.querySelectorAll('.reel')[idx]||null;
-}
-function reelRevealCurrent(){const el=reelCurrentEl();if(el)reelReveal(el);}
-function reelMarkCurrentKnown(){const el=reelCurrentEl();if(el)reelToggleKnown(el.dataset.q);}
-function reelMarkCurrentSaved(){const el=reelCurrentEl();if(el)reelToggleSave(el.dataset.q);}
-
-function reelToggleKnown(q){
-  if(reelsKnown.has(q))reelsKnown.delete(q);else reelsKnown.add(q);
-  document.querySelectorAll(`.reel`).forEach(r=>{
-    if(r.dataset.q===q) r.querySelector('[data-action="known"]').classList.toggle('known',reelsKnown.has(q));
-  });
-}
-function reelToggleSave(q){
-  if(reelsSaved.has(q))reelsSaved.delete(q);else reelsSaved.add(q);
-  document.querySelectorAll(`.reel`).forEach(r=>{
-    if(r.dataset.q===q){
-      const btn=r.querySelector('[data-action="save"]');
-      btn.classList.toggle('saved',reelsSaved.has(q));
-      btn.querySelector('svg').setAttribute('fill',reelsSaved.has(q)?'currentColor':'none');
-    }
-  });
+  const el=vp.querySelectorAll('.reel')[idx];
+  if(el) reelReveal(el);
 }
 
 function reelsAppendBatch(pool){
@@ -1500,94 +1397,52 @@ function reelsFilter(el,val){
   initReels();
 }
 
-/* ── FOCUS MUSIC (Web Audio API) ───────────────────── */
-const Music=(()=>{
-  let ctx,master,rev,playing=false,noiseOn=false,chordTmr=null,chordSeq=0;
-  // Chord progressions – warm lo-fi feel (Cmaj7→Am7→Fmaj7→G5)
-  const CHORDS=[
-    [130.81,164.81,196.00,246.94],
-    [110.00,130.81,164.81,196.00],
-    [87.31, 110.00,130.81,164.81],
-    [98.00, 123.47,146.83,196.00],
-  ];
-  const DUR=10,OVLP=3;
+/* ── STUDY GUIDE: Telegram-style scroll-to-next ─────── */
+const SG_ORDER=['fm1','fm2','fm3','fm4','fm5','fm6','fm7','fm8',
+                'mgt1','mgt2','mgt3','mgt4','mgt5','mgt6','mgt7'];
+let sgNavLock=false;
 
-  function setup(){
-    ctx=new(window.AudioContext||window.webkitAudioContext)();
-    master=ctx.createGain(); master.gain.value=0.45;
-    const comp=ctx.createDynamicsCompressor();
-    comp.threshold.value=-18; comp.ratio.value=3;
-    master.connect(comp); comp.connect(ctx.destination);
-    // Reverb
-    rev=ctx.createConvolver();
-    const len=~~(ctx.sampleRate*3);
-    const ir=ctx.createBuffer(2,len,ctx.sampleRate);
-    for(let c=0;c<2;c++){
-      const d=ir.getChannelData(c);
-      for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.7);
-    }
-    rev.buffer=ir;
-    const rg=ctx.createGain(); rg.gain.value=0.2;
-    rev.connect(rg); rg.connect(master);
-  }
-
-  function noise(){
-    if(noiseOn)return; noiseOn=true;
-    const len=ctx.sampleRate*12;
-    const buf=ctx.createBuffer(1,len,ctx.sampleRate);
-    const d=buf.getChannelData(0); let last=0;
-    for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.5;}
-    const src=ctx.createBufferSource();
-    src.buffer=buf; src.loop=true;
-    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=450;
-    const g=ctx.createGain(); g.gain.value=0.032;
-    src.connect(lp); lp.connect(g); g.connect(master); src.start();
-  }
-
-  function chord(freqs,t,dur){
-    freqs.forEach((f,i)=>{
-      [['triangle',1],['sine',0.4]].forEach(([type,mix])=>{
-        const osc=ctx.createOscillator(),env=ctx.createGain();
-        osc.type=type; osc.frequency.value=type==='sine'?f*1.004:f;
-        const vol=(i===0?0.058:0.038)*mix;
-        env.gain.setValueAtTime(0,t);
-        env.gain.linearRampToValueAtTime(vol,t+2);
-        env.gain.setValueAtTime(vol,t+dur-2.8);
-        env.gain.linearRampToValueAtTime(0,t+dur);
-        osc.connect(env); env.connect(master); env.connect(rev);
-        osc.start(t); osc.stop(t+dur+0.5);
-      });
-    });
-  }
-
-  function schedule(){
-    if(!playing)return;
-    const now=ctx.currentTime;
-    chord(CHORDS[chordSeq%CHORDS.length],now,DUR);
-    chord(CHORDS[(chordSeq+1)%CHORDS.length],now+DUR-OVLP,DUR);
-    chordSeq+=2;
-    chordTmr=setTimeout(schedule,(DUR-OVLP)*2*1000-400);
-  }
-
-  return{
-    toggle(){
-      if(!ctx)setup();
-      playing=!playing;
-      if(playing){ctx.resume();noise();schedule();}
-      else{clearTimeout(chordTmr);ctx.suspend();}
-      return playing;
-    },
-    setVol(v){if(master)master.gain.value=+v;},
-    get on(){return playing;}
-  };
-})();
-
-function musicToggle(){
-  const on=Music.toggle();
-  document.getElementById('music-btn').classList.toggle('on',on);
-  document.getElementById('music-btn').textContent=on?'🎶':'🎵';
-  document.getElementById('music-vol-wrap').classList.toggle('show',on);
+function sgCurrentIdx(){
+  const a=document.querySelector('.sb-item.active');
+  if(!a) return 0;
+  const m=(a.getAttribute('onclick')||'').match(/showSec\('(\w+)'\)/);
+  return m ? SG_ORDER.indexOf(m[1]) : 0;
 }
+function sgGo(delta){
+  if(sgNavLock) return;
+  const next=sgCurrentIdx()+delta;
+  if(next<0||next>=SG_ORDER.length) return;
+  sgNavLock=true;
+  showSec(SG_ORDER[next]);
+  setTimeout(()=>sgNavLock=false, 700);
+}
+
+(()=>{
+  const el=document.getElementById('sg-content');
+  // Wheel: fire when overscrolling at boundary
+  el.addEventListener('wheel',e=>{
+    if(!document.getElementById('panel-guide').classList.contains('active')) return;
+    const atBottom=el.scrollTop+el.clientHeight>=el.scrollHeight-6;
+    const atTop=el.scrollTop<=6;
+    if(e.deltaY>0&&atBottom){ e.preventDefault(); sgGo(1); }
+    else if(e.deltaY<0&&atTop){ e.preventDefault(); sgGo(-1); }
+  },{passive:false});
+  // Touch: swipe up/down at boundary
+  let touchStartY=0,touchStartScroll=0;
+  el.addEventListener('touchstart',e=>{
+    touchStartY=e.touches[0].clientY;
+    touchStartScroll=el.scrollTop;
+  },{passive:true});
+  el.addEventListener('touchend',e=>{
+    if(!document.getElementById('panel-guide').classList.contains('active')) return;
+    const dy=touchStartY-e.changedTouches[0].clientY;
+    const scrolled=el.scrollTop-touchStartScroll;
+    const atBottom=el.scrollTop+el.clientHeight>=el.scrollHeight-6;
+    const atTop=el.scrollTop<=6;
+    if(dy>40&&atBottom&&Math.abs(scrolled)<10) sgGo(1);
+    else if(dy<-40&&atTop&&Math.abs(scrolled)<10) sgGo(-1);
+  },{passive:true});
+})();
 </script>
 </body>
 </html>
