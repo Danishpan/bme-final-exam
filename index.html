@@ -334,7 +334,8 @@ kbd{
 }
 #reels-viewport::-webkit-scrollbar{display:none}
 .reel{
-  height:100%;scroll-snap-align:start;
+  height:calc(100vh - var(--header-h) - var(--tabs-h));
+  flex-shrink:0;scroll-snap-align:start;
   display:flex;flex-direction:column;
   align-items:center;justify-content:center;
   padding:64px 20px 28px;position:relative;
@@ -431,7 +432,7 @@ kbd{
 
 /* bottom hint bar */
 #reels-hint{
-  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
   font-size:.67rem;color:rgba(255,255,255,.3);z-index:20;
   white-space:nowrap;letter-spacing:.3px;pointer-events:none;
 }
@@ -441,10 +442,42 @@ kbd{
   color:rgba(255,255,255,.45);
 }
 
+/* music controls */
+#music-ctrl{
+  position:absolute;bottom:14px;left:14px;z-index:25;
+  display:flex;align-items:center;gap:8px;
+}
+#music-btn{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);
+  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
+  cursor:pointer;transition:all .2s;font-size:1.1rem;
+}
+#music-btn:hover{background:rgba(255,255,255,.25)}
+#music-btn.on{
+  background:rgba(108,142,255,.4);border-color:rgba(108,142,255,.7);color:#fff;
+  animation:musicPulse 2.2s ease infinite;
+}
+@keyframes musicPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(108,142,255,.5)}
+  50%{box-shadow:0 0 0 9px rgba(108,142,255,0)}
+}
+#music-vol-wrap{
+  display:none;align-items:center;gap:6px;
+  background:rgba(0,0,0,.45);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.15);border-radius:20px;
+  padding:5px 12px;
+}
+#music-vol-wrap.show{display:flex}
+#music-vol{width:80px;accent-color:#6c8eff;cursor:pointer}
+#music-vol-wrap span{font-size:.65rem;color:rgba(255,255,255,.5);white-space:nowrap}
+
 @media(max-width:768px){
   .reel{padding:60px 14px 24px}
   .reel-side{right:10px}
   #reels-hint{display:none}
+  #music-vol{width:60px}
 }
 </style>
 </head>
@@ -1117,7 +1150,16 @@ kbd{
   <div id="reels-viewport">
     <div id="reels-feed"></div>
   </div>
-  <div id="reels-hint"><kbd>Space</kbd> reveal &nbsp;·&nbsp; <kbd>↑↓</kbd> scroll &nbsp;·&nbsp; <kbd>G</kbd> got it &nbsp;·&nbsp; <kbd>S</kbd> save</div>
+  <div id="music-ctrl">
+    <button id="music-btn" onclick="musicToggle()" title="Focus music (M)">🎵</button>
+    <div id="music-vol-wrap">
+      <span>🔈</span>
+      <input type="range" id="music-vol" min="0" max="1" step="0.05" value="0.45"
+             oninput="Music.setVol(this.value)">
+      <span>🔊</span>
+    </div>
+  </div>
+  <div id="reels-hint"><kbd>Space</kbd> reveal &nbsp;·&nbsp; <kbd>↑↓</kbd> scroll &nbsp;·&nbsp; <kbd>G</kbd> got it &nbsp;·&nbsp; <kbd>S</kbd> save &nbsp;·&nbsp; <kbd>M</kbd> music</div>
 </div>
 
 <script>
@@ -1316,6 +1358,7 @@ document.addEventListener('keydown',e=>{
     else if(e.key==='ArrowUp') vp.scrollBy({top:-h,behavior:'smooth'});
     else if(e.key==='g') reelMarkCurrentKnown();
     else if(e.key==='s') reelMarkCurrentSaved();
+    else if(e.key==='m') musicToggle();
   }
 });
 fcShow();
@@ -1335,8 +1378,8 @@ const GRADIENTS=[
   'linear-gradient(145deg,#042f2e,#0f766e,#14b8a6)',
   'linear-gradient(145deg,#1e0a2e,#86198f,#a21caf)',
 ];
-let reelsPool=[],reelsKnown=new Set(),reelsSaved=new Set();
-let reelsBatchN=0,reelsInited=false,reelsObserver=null,reelsFilter_val='all';
+let reelsKnown=new Set(),reelsSaved=new Set();
+let reelsBatchN=0,reelsInited=false,reelsFilter_val='all';
 
 function reelsShuffle(a){
   const r=[...a];
@@ -1351,12 +1394,10 @@ function reelsGetPool(val){
 }
 
 function buildReelCard(card,absIdx){
-  const g=GRADIENTS[absIdx%GRADIENTS.length];
   const el=document.createElement('div');
   el.className='reel';
-  el.style.background=g;
+  el.style.background=GRADIENTS[absIdx%GRADIENTS.length];
   el.dataset.q=card.q;
-
   const isKnown=reelsKnown.has(card.q),isSaved=reelsSaved.has(card.q);
   el.innerHTML=`
 <div class="reel-idx">#${absIdx+1}</div>
@@ -1385,23 +1426,16 @@ function buildReelCard(card,absIdx){
   </div>
 </div>
 <div class="reel-bar"><div class="reel-bar-fill" style="width:0%"></div></div>`;
-
-  // tap to reveal (not on buttons)
   el.addEventListener('click',ev=>{
     if(ev.target.closest('.reel-btn')) return;
     reelReveal(el);
   });
-
-  // side buttons
   el.querySelector('[data-action="known"]').addEventListener('click',ev=>{
-    ev.stopPropagation();
-    reelToggleKnown(el,card.q);
+    ev.stopPropagation(); reelToggleKnown(card.q);
   });
   el.querySelector('[data-action="save"]').addEventListener('click',ev=>{
-    ev.stopPropagation();
-    reelToggleSave(el,card.q);
+    ev.stopPropagation(); reelToggleSave(card.q);
   });
-
   return el;
 }
 
@@ -1410,81 +1444,149 @@ function reelReveal(el){
   el.querySelector('.reel-a').classList.add('shown');
   el.querySelector('.reel-tap').classList.add('hidden');
 }
-
-function reelRevealCurrent(){
+function reelCurrentEl(){
   const vp=document.getElementById('reels-viewport');
   const idx=Math.round(vp.scrollTop/vp.clientHeight);
-  const cards=vp.querySelectorAll('.reel');
-  if(cards[idx]) reelReveal(cards[idx]);
+  return vp.querySelectorAll('.reel')[idx]||null;
 }
+function reelRevealCurrent(){const el=reelCurrentEl();if(el)reelReveal(el);}
+function reelMarkCurrentKnown(){const el=reelCurrentEl();if(el)reelToggleKnown(el.dataset.q);}
+function reelMarkCurrentSaved(){const el=reelCurrentEl();if(el)reelToggleSave(el.dataset.q);}
 
-function reelMarkCurrentKnown(){
-  const vp=document.getElementById('reels-viewport');
-  const idx=Math.round(vp.scrollTop/vp.clientHeight);
-  const el=vp.querySelectorAll('.reel')[idx];
-  if(el) reelToggleKnown(el,el.dataset.q);
-}
-function reelMarkCurrentSaved(){
-  const vp=document.getElementById('reels-viewport');
-  const idx=Math.round(vp.scrollTop/vp.clientHeight);
-  const el=vp.querySelectorAll('.reel')[idx];
-  if(el) reelToggleSave(el,el.dataset.q);
-}
-
-function reelToggleKnown(el,q){
-  if(reelsKnown.has(q)) reelsKnown.delete(q); else reelsKnown.add(q);
-  // sync all instances of this card
-  document.querySelectorAll(`.reel[data-q="${CSS.escape(q)}"]`).forEach(r=>{
-    r.querySelector('[data-action="known"]').classList.toggle('known',reelsKnown.has(q));
+function reelToggleKnown(q){
+  if(reelsKnown.has(q))reelsKnown.delete(q);else reelsKnown.add(q);
+  document.querySelectorAll(`.reel`).forEach(r=>{
+    if(r.dataset.q===q) r.querySelector('[data-action="known"]').classList.toggle('known',reelsKnown.has(q));
   });
 }
-function reelToggleSave(el,q){
-  if(reelsSaved.has(q)) reelsSaved.delete(q); else reelsSaved.add(q);
-  document.querySelectorAll(`.reel[data-q="${CSS.escape(q)}"]`).forEach(r=>{
-    const btn=r.querySelector('[data-action="save"]');
-    btn.classList.toggle('saved',reelsSaved.has(q));
-    btn.querySelector('svg').setAttribute('fill',reelsSaved.has(q)?'currentColor':'none');
+function reelToggleSave(q){
+  if(reelsSaved.has(q))reelsSaved.delete(q);else reelsSaved.add(q);
+  document.querySelectorAll(`.reel`).forEach(r=>{
+    if(r.dataset.q===q){
+      const btn=r.querySelector('[data-action="save"]');
+      btn.classList.toggle('saved',reelsSaved.has(q));
+      btn.querySelector('svg').setAttribute('fill',reelsSaved.has(q)?'currentColor':'none');
+    }
   });
 }
 
 function reelsAppendBatch(pool){
   const feed=document.getElementById('reels-feed');
-  const batch=reelsShuffle(pool);
-  batch.forEach((card,i)=>{
-    feed.appendChild(buildReelCard(card,reelsBatchN+i));
-  });
-  reelsBatchN+=batch.length;
+  reelsShuffle(pool).forEach((card,i)=>feed.appendChild(buildReelCard(card,reelsBatchN+i)));
+  reelsBatchN+=pool.length;
 }
 
 function initReels(){
-  if(reelsInited) return;
+  if(reelsInited)return;
   reelsInited=true;
   const pool=reelsGetPool(reelsFilter_val);
   reelsAppendBatch(pool);
-  // IntersectionObserver on a sentinel to auto-load more
-  const sentinel=document.createElement('div');
-  sentinel.id='reels-sentinel';
-  document.getElementById('reels-feed').appendChild(sentinel);
-  if(reelsObserver) reelsObserver.disconnect();
-  reelsObserver=new IntersectionObserver(entries=>{
-    if(entries[0].isIntersecting){
+  // Infinite scroll via scroll event
+  const vp=document.getElementById('reels-viewport');
+  vp.addEventListener('scroll',()=>{
+    if(vp.scrollHeight - vp.scrollTop - vp.clientHeight < vp.clientHeight * 3){
       reelsAppendBatch(reelsGetPool(reelsFilter_val));
     }
-  },{root:document.getElementById('reels-viewport'),rootMargin:'200px'});
-  reelsObserver.observe(sentinel);
+  },{passive:true});
 }
 
 function reelsFilter(el,val){
   document.querySelectorAll('.rf').forEach(f=>f.classList.remove('active'));
   el.classList.add('active');
   reelsFilter_val=val;
-  // reset and rebuild
   reelsBatchN=0;reelsInited=false;
-  if(reelsObserver){reelsObserver.disconnect();reelsObserver=null;}
-  const feed=document.getElementById('reels-feed');
-  feed.innerHTML='';
+  document.getElementById('reels-feed').innerHTML='';
   document.getElementById('reels-viewport').scrollTo({top:0});
   initReels();
+}
+
+/* ── FOCUS MUSIC (Web Audio API) ───────────────────── */
+const Music=(()=>{
+  let ctx,master,rev,playing=false,noiseOn=false,chordTmr=null,chordSeq=0;
+  // Chord progressions – warm lo-fi feel (Cmaj7→Am7→Fmaj7→G5)
+  const CHORDS=[
+    [130.81,164.81,196.00,246.94],
+    [110.00,130.81,164.81,196.00],
+    [87.31, 110.00,130.81,164.81],
+    [98.00, 123.47,146.83,196.00],
+  ];
+  const DUR=10,OVLP=3;
+
+  function setup(){
+    ctx=new(window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain(); master.gain.value=0.45;
+    const comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-18; comp.ratio.value=3;
+    master.connect(comp); comp.connect(ctx.destination);
+    // Reverb
+    rev=ctx.createConvolver();
+    const len=~~(ctx.sampleRate*3);
+    const ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){
+      const d=ir.getChannelData(c);
+      for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.7);
+    }
+    rev.buffer=ir;
+    const rg=ctx.createGain(); rg.gain.value=0.2;
+    rev.connect(rg); rg.connect(master);
+  }
+
+  function noise(){
+    if(noiseOn)return; noiseOn=true;
+    const len=ctx.sampleRate*12;
+    const buf=ctx.createBuffer(1,len,ctx.sampleRate);
+    const d=buf.getChannelData(0); let last=0;
+    for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.5;}
+    const src=ctx.createBufferSource();
+    src.buffer=buf; src.loop=true;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=450;
+    const g=ctx.createGain(); g.gain.value=0.032;
+    src.connect(lp); lp.connect(g); g.connect(master); src.start();
+  }
+
+  function chord(freqs,t,dur){
+    freqs.forEach((f,i)=>{
+      [['triangle',1],['sine',0.4]].forEach(([type,mix])=>{
+        const osc=ctx.createOscillator(),env=ctx.createGain();
+        osc.type=type; osc.frequency.value=type==='sine'?f*1.004:f;
+        const vol=(i===0?0.058:0.038)*mix;
+        env.gain.setValueAtTime(0,t);
+        env.gain.linearRampToValueAtTime(vol,t+2);
+        env.gain.setValueAtTime(vol,t+dur-2.8);
+        env.gain.linearRampToValueAtTime(0,t+dur);
+        osc.connect(env); env.connect(master); env.connect(rev);
+        osc.start(t); osc.stop(t+dur+0.5);
+      });
+    });
+  }
+
+  function schedule(){
+    if(!playing)return;
+    const now=ctx.currentTime;
+    chord(CHORDS[chordSeq%CHORDS.length],now,DUR);
+    chord(CHORDS[(chordSeq+1)%CHORDS.length],now+DUR-OVLP,DUR);
+    chordSeq+=2;
+    chordTmr=setTimeout(schedule,(DUR-OVLP)*2*1000-400);
+  }
+
+  return{
+    toggle(){
+      if(!ctx)setup();
+      playing=!playing;
+      if(playing){ctx.resume();noise();schedule();}
+      else{clearTimeout(chordTmr);ctx.suspend();}
+      return playing;
+    },
+    setVol(v){if(master)master.gain.value=+v;},
+    get on(){return playing;}
+  };
+})();
+
+function musicToggle(){
+  const on=Music.toggle();
+  document.getElementById('music-btn').classList.toggle('on',on);
+  document.getElementById('music-btn').textContent=on?'🎶':'🎵';
+  document.getElementById('music-vol-wrap').classList.toggle('show',on);
 }
 </script>
 </body>
