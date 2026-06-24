@@ -321,6 +321,131 @@ kbd{
   .tab-badge,.i-site-sub{display:none}
   #site-sub{display:none}
 }
+
+/* ══ REELS ═══════════════════════════════════════════ */
+#panel-reels{
+  height:calc(100vh - var(--header-h) - var(--tabs-h));
+  overflow:hidden;position:relative;
+}
+#reels-viewport{
+  height:100%;overflow-y:scroll;
+  scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+#reels-viewport::-webkit-scrollbar{display:none}
+.reel{
+  height:100%;scroll-snap-align:start;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:64px 20px 28px;position:relative;
+  cursor:pointer;user-select:none;overflow:hidden;
+}
+.reel::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.07) 0%,transparent 55%);
+  pointer-events:none;
+}
+.reel-inner{max-width:600px;width:100%;display:flex;flex-direction:column;gap:18px;z-index:1}
+.reel-topic{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.67rem;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;
+  background:rgba(255,255,255,.18);color:#fff;
+  padding:5px 14px;border-radius:20px;backdrop-filter:blur(8px);
+  width:fit-content;border:1px solid rgba(255,255,255,.22);
+}
+.reel-q{
+  font-size:clamp(1.05rem,3.5vw,1.45rem);font-weight:800;
+  color:#fff;line-height:1.42;letter-spacing:-.35px;
+}
+.reel-divider{
+  height:2px;background:rgba(255,255,255,.25);border-radius:2px;
+  transform-origin:left;transition:transform .42s cubic-bezier(.4,0,.2,1);
+  transform:scaleX(0);
+}
+.reel-divider.shown{transform:scaleX(1)}
+.reel-a{
+  font-size:.875rem;color:rgba(255,255,255,.88);line-height:1.72;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .38s ease,transform .38s ease;
+  max-height:220px;overflow-y:auto;
+}
+.reel-a::-webkit-scrollbar{width:3px}
+.reel-a::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:2px}
+.reel-a.shown{opacity:1;transform:translateY(0)}
+.reel-a ul{padding-left:16px}.reel-a li{margin-bottom:4px}
+.reel-a strong{color:#fff}.reel-a ol{padding-left:16px}
+.reel-tap{
+  display:flex;align-items:center;gap:6px;
+  font-size:.72rem;color:rgba(255,255,255,.48);letter-spacing:.3px;
+  transition:opacity .25s;
+}
+.reel-tap svg{width:13px;height:13px;animation:tapBounce 1.8s ease infinite}
+.reel-tap.hidden{opacity:0;pointer-events:none}
+@keyframes tapBounce{0%,100%{transform:translateY(0)}55%{transform:translateY(5px)}}
+
+/* side action buttons */
+.reel-side{
+  position:absolute;right:14px;bottom:36%;
+  display:flex;flex-direction:column;gap:18px;align-items:center;z-index:10;
+}
+.reel-btn{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
+  background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
+  transition:all .2s;cursor:pointer;
+}
+.reel-btn:hover{background:rgba(255,255,255,.28);transform:scale(1.08)}
+.reel-btn.known{background:rgba(52,211,153,.35);border-color:rgba(52,211,153,.6);color:#34d399}
+.reel-btn.saved{background:rgba(108,142,255,.35);border-color:rgba(108,142,255,.6);color:#6c8eff}
+.reel-btn svg{width:17px;height:17px}
+.reel-btn span{font-size:.56rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+
+/* card number */
+.reel-idx{
+  position:absolute;top:14px;right:16px;
+  font-size:.67rem;color:rgba(255,255,255,.38);
+  font-weight:600;letter-spacing:.5px;z-index:10;
+}
+
+/* bottom progress stripe */
+.reel-bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(255,255,255,.12)}
+.reel-bar-fill{height:100%;background:rgba(255,255,255,.55);transition:width .3s ease}
+
+/* top filter pills */
+#reels-bar{
+  position:absolute;top:0;left:0;right:0;z-index:20;
+  display:flex;gap:7px;padding:10px 14px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,transparent 100%);
+  overflow-x:auto;scrollbar-width:none;
+}
+#reels-bar::-webkit-scrollbar{display:none}
+.rf{
+  flex-shrink:0;padding:5px 13px;border-radius:20px;font-size:.72rem;font-weight:600;
+  background:rgba(255,255,255,.15);color:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);cursor:pointer;
+  transition:all .2s;
+}
+.rf.active{background:rgba(255,255,255,.92);color:#0f172a}
+.rf:hover:not(.active){background:rgba(255,255,255,.26)}
+
+/* bottom hint bar */
+#reels-hint{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  font-size:.67rem;color:rgba(255,255,255,.3);z-index:20;
+  white-space:nowrap;letter-spacing:.3px;pointer-events:none;
+}
+#reels-hint kbd{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  border-radius:3px;padding:1px 5px;font-size:.63rem;font-family:inherit;
+  color:rgba(255,255,255,.45);
+}
+
+@media(max-width:768px){
+  .reel{padding:60px 14px 24px}
+  .reel-side{right:10px}
+  #reels-hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -365,6 +490,14 @@ kbd{
     </svg>
     Flashcards
     <span class="tab-badge">50</span>
+  </div>
+  <div class="tab" onclick="switchTab('reels')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="2" y="2" width="20" height="20" rx="2"/>
+      <polygon points="10 8 16 12 10 16 10 8"/>
+    </svg>
+    Reels
+    <span class="tab-badge" style="background:linear-gradient(135deg,#f43f5e,#a855f7);color:#fff">∞</span>
   </div>
 </nav>
 
@@ -959,6 +1092,34 @@ kbd{
 </div>
 </div>
 
+<!-- ═══ REELS PANEL ═══ -->
+<div class="panel" id="panel-reels">
+  <div id="reels-bar">
+    <div class="rf active" onclick="reelsFilter(this,'all')">All</div>
+    <div class="rf" onclick="reelsFilter(this,'FM')">💰 Finance</div>
+    <div class="rf" onclick="reelsFilter(this,'MGT')">🏢 Management</div>
+    <div class="rf" onclick="reelsFilter(this,'FM1')">FM1</div>
+    <div class="rf" onclick="reelsFilter(this,'FM2')">FM2</div>
+    <div class="rf" onclick="reelsFilter(this,'FM3')">FM3</div>
+    <div class="rf" onclick="reelsFilter(this,'FM4')">FM4</div>
+    <div class="rf" onclick="reelsFilter(this,'FM5')">FM5</div>
+    <div class="rf" onclick="reelsFilter(this,'FM6')">FM6</div>
+    <div class="rf" onclick="reelsFilter(this,'FM7')">FM7</div>
+    <div class="rf" onclick="reelsFilter(this,'FM8')">FM8</div>
+    <div class="rf" onclick="reelsFilter(this,'MGT1')">MGT1</div>
+    <div class="rf" onclick="reelsFilter(this,'MGT2')">MGT2</div>
+    <div class="rf" onclick="reelsFilter(this,'MGT3')">MGT3</div>
+    <div class="rf" onclick="reelsFilter(this,'MGT4')">MGT4</div>
+    <div class="rf" onclick="reelsFilter(this,'MGT5')">MGT5</div>
+    <div class="rf" onclick="reelsFilter(this,'MGT6')">MGT6</div>
+    <div class="rf" onclick="reelsFilter(this,'MGT7')">MGT7</div>
+  </div>
+  <div id="reels-viewport">
+    <div id="reels-feed"></div>
+  </div>
+  <div id="reels-hint"><kbd>Space</kbd> reveal &nbsp;·&nbsp; <kbd>↑↓</kbd> scroll &nbsp;·&nbsp; <kbd>G</kbd> got it &nbsp;·&nbsp; <kbd>S</kbd> save</div>
+</div>
+
 <script>
 // THEME
 const _t = localStorage.getItem('theme') || 'dark';
@@ -971,9 +1132,12 @@ function toggleTheme(){
 
 // TABS
 function switchTab(tab){
-  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',(tab==='guide'&&i===0)||(tab==='flash'&&i===1)));
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',
+    (tab==='guide'&&i===0)||(tab==='flash'&&i===1)||(tab==='reels'&&i===2)));
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById(tab==='guide'?'panel-guide':'panel-flash').classList.add('active');
+  const map={guide:'panel-guide',flash:'panel-flash',reels:'panel-reels'};
+  document.getElementById(map[tab]).classList.add('active');
+  if(tab==='reels') initReels();
 }
 
 // SIDEBAR
@@ -1144,8 +1308,184 @@ document.addEventListener('keydown',e=>{
     else if(e.key==='g'&&flipped) fcKnown();
     else if(e.key==='r'&&flipped) fcUnknown();
   }
+  if(document.getElementById('panel-reels').classList.contains('active')){
+    const vp=document.getElementById('reels-viewport');
+    const h=vp.clientHeight;
+    if(e.key===' '){e.preventDefault();reelRevealCurrent();}
+    else if(e.key==='ArrowDown') vp.scrollBy({top:h,behavior:'smooth'});
+    else if(e.key==='ArrowUp') vp.scrollBy({top:-h,behavior:'smooth'});
+    else if(e.key==='g') reelMarkCurrentKnown();
+    else if(e.key==='s') reelMarkCurrentSaved();
+  }
 });
 fcShow();
+
+/* ── REELS ENGINE ──────────────────────────────────── */
+const GRADIENTS=[
+  'linear-gradient(145deg,#0f0c29,#302b63,#24243e)',
+  'linear-gradient(145deg,#1a0533,#6b21a8,#3b0764)',
+  'linear-gradient(145deg,#0c1445,#1e3a8a,#1e40af)',
+  'linear-gradient(145deg,#052e16,#14532d,#15803d)',
+  'linear-gradient(145deg,#1c0a00,#7c2d12,#c2410c)',
+  'linear-gradient(145deg,#083344,#0e7490,#0891b2)',
+  'linear-gradient(145deg,#1e1b4b,#3730a3,#4f46e5)',
+  'linear-gradient(145deg,#1f2937,#374151,#0ea5e9)',
+  'linear-gradient(145deg,#3f0c0c,#991b1b,#dc2626)',
+  'linear-gradient(145deg,#1c1400,#713f12,#a16207)',
+  'linear-gradient(145deg,#042f2e,#0f766e,#14b8a6)',
+  'linear-gradient(145deg,#1e0a2e,#86198f,#a21caf)',
+];
+let reelsPool=[],reelsKnown=new Set(),reelsSaved=new Set();
+let reelsBatchN=0,reelsInited=false,reelsObserver=null,reelsFilter_val='all';
+
+function reelsShuffle(a){
+  const r=[...a];
+  for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}
+  return r;
+}
+function reelsGetPool(val){
+  if(val==='FM') return CARDS.filter(c=>c.t.startsWith('FM'));
+  if(val==='MGT') return CARDS.filter(c=>c.t.startsWith('MGT'));
+  if(val!=='all') return CARDS.filter(c=>c.t===val);
+  return CARDS;
+}
+
+function buildReelCard(card,absIdx){
+  const g=GRADIENTS[absIdx%GRADIENTS.length];
+  const el=document.createElement('div');
+  el.className='reel';
+  el.style.background=g;
+  el.dataset.q=card.q;
+
+  const isKnown=reelsKnown.has(card.q),isSaved=reelsSaved.has(card.q);
+  el.innerHTML=`
+<div class="reel-idx">#${absIdx+1}</div>
+<div class="reel-side">
+  <button class="reel-btn${isKnown?' known':''}" data-action="known" title="Got it (G)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span>got it</span>
+  </button>
+  <button class="reel-btn${isSaved?' saved':''}" data-action="save" title="Save (S)">
+    <svg viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}" stroke="currentColor" stroke-width="2">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>save</span>
+  </button>
+</div>
+<div class="reel-inner">
+  <div class="reel-topic">${card.tn}</div>
+  <div class="reel-q">${card.q}</div>
+  <div class="reel-divider"></div>
+  <div class="reel-a">${card.a}</div>
+  <div class="reel-tap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    tap to reveal answer
+  </div>
+</div>
+<div class="reel-bar"><div class="reel-bar-fill" style="width:0%"></div></div>`;
+
+  // tap to reveal (not on buttons)
+  el.addEventListener('click',ev=>{
+    if(ev.target.closest('.reel-btn')) return;
+    reelReveal(el);
+  });
+
+  // side buttons
+  el.querySelector('[data-action="known"]').addEventListener('click',ev=>{
+    ev.stopPropagation();
+    reelToggleKnown(el,card.q);
+  });
+  el.querySelector('[data-action="save"]').addEventListener('click',ev=>{
+    ev.stopPropagation();
+    reelToggleSave(el,card.q);
+  });
+
+  return el;
+}
+
+function reelReveal(el){
+  el.querySelector('.reel-divider').classList.add('shown');
+  el.querySelector('.reel-a').classList.add('shown');
+  el.querySelector('.reel-tap').classList.add('hidden');
+}
+
+function reelRevealCurrent(){
+  const vp=document.getElementById('reels-viewport');
+  const idx=Math.round(vp.scrollTop/vp.clientHeight);
+  const cards=vp.querySelectorAll('.reel');
+  if(cards[idx]) reelReveal(cards[idx]);
+}
+
+function reelMarkCurrentKnown(){
+  const vp=document.getElementById('reels-viewport');
+  const idx=Math.round(vp.scrollTop/vp.clientHeight);
+  const el=vp.querySelectorAll('.reel')[idx];
+  if(el) reelToggleKnown(el,el.dataset.q);
+}
+function reelMarkCurrentSaved(){
+  const vp=document.getElementById('reels-viewport');
+  const idx=Math.round(vp.scrollTop/vp.clientHeight);
+  const el=vp.querySelectorAll('.reel')[idx];
+  if(el) reelToggleSave(el,el.dataset.q);
+}
+
+function reelToggleKnown(el,q){
+  if(reelsKnown.has(q)) reelsKnown.delete(q); else reelsKnown.add(q);
+  // sync all instances of this card
+  document.querySelectorAll(`.reel[data-q="${CSS.escape(q)}"]`).forEach(r=>{
+    r.querySelector('[data-action="known"]').classList.toggle('known',reelsKnown.has(q));
+  });
+}
+function reelToggleSave(el,q){
+  if(reelsSaved.has(q)) reelsSaved.delete(q); else reelsSaved.add(q);
+  document.querySelectorAll(`.reel[data-q="${CSS.escape(q)}"]`).forEach(r=>{
+    const btn=r.querySelector('[data-action="save"]');
+    btn.classList.toggle('saved',reelsSaved.has(q));
+    btn.querySelector('svg').setAttribute('fill',reelsSaved.has(q)?'currentColor':'none');
+  });
+}
+
+function reelsAppendBatch(pool){
+  const feed=document.getElementById('reels-feed');
+  const batch=reelsShuffle(pool);
+  batch.forEach((card,i)=>{
+    feed.appendChild(buildReelCard(card,reelsBatchN+i));
+  });
+  reelsBatchN+=batch.length;
+}
+
+function initReels(){
+  if(reelsInited) return;
+  reelsInited=true;
+  const pool=reelsGetPool(reelsFilter_val);
+  reelsAppendBatch(pool);
+  // IntersectionObserver on a sentinel to auto-load more
+  const sentinel=document.createElement('div');
+  sentinel.id='reels-sentinel';
+  document.getElementById('reels-feed').appendChild(sentinel);
+  if(reelsObserver) reelsObserver.disconnect();
+  reelsObserver=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){
+      reelsAppendBatch(reelsGetPool(reelsFilter_val));
+    }
+  },{root:document.getElementById('reels-viewport'),rootMargin:'200px'});
+  reelsObserver.observe(sentinel);
+}
+
+function reelsFilter(el,val){
+  document.querySelectorAll('.rf').forEach(f=>f.classList.remove('active'));
+  el.classList.add('active');
+  reelsFilter_val=val;
+  // reset and rebuild
+  reelsBatchN=0;reelsInited=false;
+  if(reelsObserver){reelsObserver.disconnect();reelsObserver=null;}
+  const feed=document.getElementById('reels-feed');
+  feed.innerHTML='';
+  document.getElementById('reels-viewport').scrollTo({top:0});
+  initReels();
+}
 </script>
 </body>
 </html>
